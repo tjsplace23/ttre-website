@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rent vs. Buy Calculator (the honest one) — Tim Talks Real Estate</title>
+<meta name="description" content="Should you rent or buy? This calculator lets the renter invest the down payment too — a fair fight — and shows your break-even year and net cost of each." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e2a49; --navy-2:#123356; --slate:#2f4359; --slate-light:#5c6b7c; --steel:#7a8794;
+    --brand:#1c5a9e; --brand-2:#15487e; --brand-light:#6fa8dc; --silver:#a7abb0;
+    --canvas:#eef3f8; --paper:#fff; --green:#2f7a5f; --red:#b54545;
+    --line:rgba(14,42,73,0.10);
+    --shadow-card:0 2px 12px rgba(14,42,73,.07),0 1px 3px rgba(14,42,73,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--navy);background:var(--canvas);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15;}
+  a{color:inherit;}
+  .container{max-width:1080px;margin:0 auto;padding:0 22px;}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);}
+
+  header.nav{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:13px 22px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);}
+  .brand-ic{width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(120deg,var(--brand),var(--silver));border-radius:8px;}
+  .brand-ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;}
+  .brand-tx{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+  .brand-tx span{color:var(--brand);}
+  .nav-back{font-size:13.5px;font-weight:600;color:var(--slate);text-decoration:none;}
+  .nav-back:hover{color:var(--brand);}
+
+  .hd{background:radial-gradient(700px 360px at 80% 0,rgba(111,168,220,.14),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy-2));color:var(--canvas);padding:46px 0 38px;}
+  .hd .eyebrow{color:var(--brand-light);}
+  .hd h1{color:#fff;font-size:clamp(27px,4vw,40px);margin:10px 0 10px;}
+  .hd h1 em{color:var(--brand-light);font-style:normal;}
+  .hd p{color:rgba(238,243,248,.8);font-size:16px;max-width:680px;}
+
+  .wrap{padding:30px 0 60px;}
+  .grid{display:grid;grid-template-columns:380px 1fr;gap:26px;align-items:start;}
+  @media(max-width:880px){.grid{grid-template-columns:1fr;}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow-card);}
+  .card h2{font-size:19px;margin-bottom:18px;}
+  .fld{margin-bottom:14px;}
+  .fld label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--slate);margin-bottom:5px;}
+  .iw{position:relative;}
+  .iw .pre{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--slate-light);font-weight:600;font-size:14px;pointer-events:none;}
+  .iw .suf{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--slate-light);font-size:13px;pointer-events:none;}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;color:var(--navy);background:var(--paper);}
+  input.pad{padding-left:25px;}
+  input:focus,select:focus{outline:none;border-color:var(--brand);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  .verdict{background:linear-gradient(135deg,var(--navy),var(--brand-2));color:#fff;border-radius:16px;padding:30px;position:relative;overflow:hidden;margin-bottom:20px;}
+  .verdict::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(111,168,220,.2),transparent 70%);}
+  .verdict .lab{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:rgba(238,243,248,.6);position:relative;}
+  .verdict .big{font-family:'Playfair Display',serif;font-size:clamp(26px,3.6vw,34px);font-weight:700;color:var(--brand-light);margin:6px 0 4px;position:relative;}
+  .verdict .sub{position:relative;color:rgba(238,243,248,.82);font-size:14.5px;}
+  .vsgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+  @media(max-width:480px){.vsgrid{grid-template-columns:1fr;}}
+  .vs{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-card);}
+  .vs.win{border:2px solid var(--green);}
+  .vs h3{font-size:16px;margin-bottom:2px;}
+  .vs .net{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--navy);margin:6px 0;}
+  .vs .net.good{color:var(--green);}
+  .vs .ln{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line);color:var(--slate-light);}
+  .vs .ln b{color:var(--navy);font-weight:600;}
+  .vs .winbadge{display:inline-block;background:var(--green);color:#fff;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:999px;margin-bottom:6px;}
+
+  .note{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:20px 24px;box-shadow:var(--shadow-card);}
+  .note h3{font-size:17px;margin-bottom:8px;}
+  .note p{color:var(--slate);font-size:14px;margin-bottom:8px;}
+  .note strong{color:var(--navy);}
+
+  .cta{max-width:760px;margin:28px auto 0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:16px;padding:30px;text-align:center;}
+  .cta h3{color:#fff;font-size:22px;margin-bottom:8px;}.cta p{color:rgba(255,255,255,.9);margin-bottom:16px;font-size:15px;}
+  .cta a{display:inline-block;background:#fff;color:var(--brand-2);font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;}
+  footer{background:var(--navy);color:rgba(238,243,248,.6);padding:30px 0;text-align:center;font-size:12.5px;margin-top:50px;}
+  footer a{color:var(--brand-light);text-decoration:none;}
+  .disc{max-width:760px;margin:24px auto 0;font-size:11.5px;color:var(--steel);line-height:1.5;text-align:center;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <span class="brand-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span>
+      <span class="brand-tx">Tim Talks <span>Real Estate</span></span>
+    </a>
+    <a class="nav-back" href="/tools">← All Tools</a>
+  </div>
+</header>
+
+<section class="hd">
+  <div class="container">
+    <span class="eyebrow">Free Tool · No Email Required</span>
+    <h1>Rent vs. buy — <em>the honest version.</em></h1>
+    <p>Most "renting is throwing money away" takes are rigged. This one lets the renter invest the down payment too — a fair fight — then shows your break-even year and the real net cost of each path.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="container">
+    <div class="grid">
+      <!-- inputs -->
+      <div class="card">
+        <h2>Your situation</h2>
+        <div class="fld"><label>Home price</label><div class="iw"><span class="pre">$</span><input class="pad" id="price" type="number" value="400000"></div></div>
+        <div class="row2">
+          <div class="fld"><label>Down payment</label><div class="iw"><input id="dpct" type="number" step="0.5" value="10"><span class="suf">%</span></div></div>
+          <div class="fld"><label>Mortgage rate</label><div class="iw"><input id="rate" type="number" step="0.01" value="6.6"><span class="suf">%</span></div></div>
+        </div>
+        <div class="fld"><label>Comparable monthly rent</label><div class="iw"><span class="pre">$</span><input class="pad" id="rent" type="number" value="2400"></div></div>
+        <div class="row2">
+          <div class="fld"><label>Home appreciation/yr</label><div class="iw"><input id="appr" type="number" step="0.1" value="3"><span class="suf">%</span></div></div>
+          <div class="fld"><label>Rent increase/yr</label><div class="iw"><input id="rentg" type="number" step="0.1" value="3"><span class="suf">%</span></div></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label>Investment return/yr</label><div class="iw"><input id="invr" type="number" step="0.1" value="7"><span class="suf">%</span></div></div>
+          <div class="fld"><label>Years you'll stay</label><div class="iw"><input id="years" type="number" min="1" max="30" value="7"></div></div>
+        </div>
+      </div>
+
+      <!-- results -->
+      <div>
+        <div class="verdict">
+          <div class="lab">Over your time horizon</div>
+          <div class="big" id="vbig">—</div>
+          <div class="sub" id="vsub"></div>
+        </div>
+        <div class="vsgrid">
+          <div class="vs" id="buyCard">
+            <h3>🏠 Buying</h3>
+            <div class="net" id="buyNet">$0</div>
+            <div class="ln"><span>Cash paid in</span><b id="buyCash">$0</b></div>
+            <div class="ln"><span>Home equity kept</span><b id="buyEq">$0</b></div>
+          </div>
+          <div class="vs" id="rentCard">
+            <h3>🔑 Renting + investing</h3>
+            <div class="net" id="rentNet">$0</div>
+            <div class="ln"><span>Rent paid</span><b id="rentPaid">$0</b></div>
+            <div class="ln"><span>Investments grew</span><b id="rentGain">$0</b></div>
+          </div>
+        </div>
+        <div class="note" id="note"></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h3>Still on the fence?</h3>
+      <p>The numbers are only half the decision — your life and timeline are the other half. Grab the free Playbook or book a coaching session and let's talk it through.</p>
+      <a href="/#playbook">Get the Free Playbook →</a>
+    </div>
+
+    <p class="disc">Estimates for education only — not financial or mortgage advice. Assumes property tax 1.1%/yr, insurance 0.4%/yr, and maintenance 1%/yr of home value; 3% buying closing costs and 6% selling costs; PMI ~0.6%/yr of the loan when under 20% down, dropping at 20% equity. The renter is assumed to invest the down payment + closing costs and any monthly savings at your chosen return. Real markets vary — treat this as a framework, not a forecast.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    © 2026 Tim Talks Real Estate · Timothy George · <a href="/">timtalksrealestate.com</a> · <a href="https://www.youtube.com/@TimTalksRealEstate" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</footer>
+
+<script>
+  function $(id){return document.getElementById(id);}
+  function money(n){return (n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');}
+  function piPmt(loan,rate,term){var r=rate/100/12,n=term*12;if(r===0)return loan/n;return loan*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}
+
+  function run(){
+    var price=+$('price').value||0, dpct=+$('dpct').value||0, rate=+$('rate').value||0,
+        rent=+$('rent').value||0, appr=+$('appr').value||0, rentg=+$('rentg').value||0,
+        invr=+$('invr').value||0, horizon=Math.max(1,Math.min(30,+$('years').value||7));
+    var down=price*dpct/100, closing=price*0.03, loan=price-down;
+    var monthlyPI=piPmt(loan,rate,30), r=rate/100/12;
+    var balance=loan, homeValue=price, rentMo=rent;
+    var buyerCash=down+closing, rentPaid=0, port=down+closing, basis=down+closing;
+    var be=0, snap=null, buyNowMo=0;
+
+    for(var y=1;y<=30;y++){
+      for(var mo=0;mo<12;mo++){
+        var intr=balance*r, prin=monthlyPI-intr; if(prin<0)prin=0; balance-=prin; if(balance<0)balance=0;
+        var pmiActive=(dpct<20)&&(homeValue>0)&&(balance/homeValue>0.80);
+        var taxMo=homeValue*0.011/12, insMo=homeValue*0.004/12, maintMo=homeValue*0.01/12;
+        var pmiMo=pmiActive?loan*0.006/12:0;
+        var buyMo=monthlyPI+taxMo+insMo+maintMo+pmiMo;
+        if(y===1&&mo===0) buyNowMo=buyMo;
+        buyerCash+=buyMo; rentPaid+=rentMo;
+        var diff=buyMo-rentMo; if(diff<0)diff=0;
+        port=port*(1+invr/100/12)+diff; basis+=diff;
+      }
+      homeValue*=(1+appr/100); rentMo*=(1+rentg/100);
+      var equity=homeValue*0.94-balance;
+      var buyNet=buyerCash-equity;
+      var gain=port-basis;
+      var rentNet=rentPaid-gain;
+      if(be===0 && buyNet<rentNet) be=y;
+      if(y===horizon) snap={buyNet:buyNet,rentNet:rentNet,buyerCash:buyerCash,equity:equity,rentPaid:rentPaid,gain:gain};
+    }
+
+    var buyWins=snap.buyNet<snap.rentNet;
+    $('buyNet').textContent=money(snap.buyNet); $('buyNet').className='net'+(buyWins?' good':'');
+    $('rentNet').textContent=money(snap.rentNet); $('rentNet').className='net'+(!buyWins?' good':'');
+    $('buyCash').textContent=money(snap.buyerCash);
+    $('buyEq').textContent=money(snap.equity);
+    $('rentPaid').textContent=money(snap.rentPaid);
+    $('rentGain').textContent=money(snap.gain);
+    $('buyCard').className='vs'+(buyWins?' win':'');
+    $('rentCard').className='vs'+(!buyWins?' win':'');
+    $('buyCard').querySelector('.winbadge')&&$('buyCard').querySelector('.winbadge').remove();
+    $('rentCard').querySelector('.winbadge')&&$('rentCard').querySelector('.winbadge').remove();
+
+    var diff=Math.abs(snap.buyNet-snap.rentNet);
+    $('vbig').textContent=buyWins?('Buying wins by '+money(diff)):('Renting wins by '+money(diff));
+    $('vsub').textContent='over '+horizon+' year'+(horizon>1?'s':'')+'. "Net cost" = everything you spent, minus the wealth you kept.';
+
+    var note='<h3>What\'s really going on</h3>';
+    note+='<p>Right now, owning runs about <strong>'+money(buyNowMo)+'/mo</strong> (payment + taxes + insurance + upkeep) vs <strong>'+money(rent)+'/mo</strong> to rent.</p>';
+    if(be>0){
+      note+='<p>Your <strong>break-even is year '+be+'</strong> — that\'s when buying pulls ahead of renting-and-investing. Staying <strong>longer than '+be+' years</strong> favors buying; leaving sooner favors renting.</p>';
+    } else {
+      note+='<p>In this scenario, <strong>renting + investing stays ahead for the full 30 years</strong> — usually a sign the price-to-rent ratio is high, the rate is steep, or your investment return assumption is strong. Buying can still be right for lifestyle reasons; just go in clear-eyed.</p>';
+    }
+    note+='<p><strong>The insider point:</strong> renting isn\'t "throwing money away" if you actually invest the difference — most people don\'t, which is why buying quietly builds wealth through forced savings. The real question is your <em>timeline</em>: the longer you stay, the more buying wins.</p>';
+    $('note').innerHTML=note;
+  }
+  ['price','dpct','rate','rent','appr','rentg','invr','years'].forEach(function(id){$(id).addEventListener('input',run);});
+  run();
+</script>
+</body>
+</html>

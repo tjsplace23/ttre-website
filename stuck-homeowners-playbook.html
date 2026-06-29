@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Stuck Homeowner's Playbook — Tim Talks Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e2a49; --navy-2:#123356; --slate:#2f4359; --slate-light:#5c6b7c;
+    --brand:#1c5a9e; --brand-2:#15487e; --brand-light:#6fa8dc; --silver:#a7abb0;
+    --canvas:#eef3f8; --paper:#fff; --line:rgba(14,42,73,0.12); --ink:#16263a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.62;background:var(--canvas);font-size:16px;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;line-height:1.18;color:var(--navy);}
+  .page{max-width:820px;margin:0 auto;background:var(--paper);padding:64px 70px;}
+  .page + .page{margin-top:26px;}
+  p{margin:0 0 14px;}
+  strong{color:var(--navy);}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);margin-bottom:12px;display:block;}
+  .roof{height:4px;width:100%;background:linear-gradient(90deg,var(--brand),var(--brand-light) 45%,var(--silver));border-radius:2px;margin:8px 0 0;}
+
+  /* cover */
+  .cover{background:radial-gradient(700px 420px at 80% 0,rgba(111,168,220,.18),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy-2));color:#eef3f8;text-align:center;padding:120px 70px;}
+  .cover .badge{display:inline-block;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:600;color:#cfe0f1;margin-bottom:30px;letter-spacing:.04em;}
+  .cover h1{color:#fff;font-size:46px;margin-bottom:16px;}
+  .cover h1 em{color:var(--brand-light);font-style:normal;}
+  .cover .sub{color:rgba(238,243,248,.8);font-size:19px;max-width:540px;margin:0 auto 40px;}
+  .cover .by{border-top:1px solid rgba(255,255,255,.16);padding-top:26px;max-width:460px;margin:40px auto 0;}
+  .cover .by .name{font-family:'Playfair Display',serif;font-size:20px;color:#fff;}
+  .cover .by .role{color:rgba(238,243,248,.7);font-size:13.5px;margin-top:4px;}
+
+  h2.part{font-size:30px;margin:0 0 6px;}
+  h2.part .num{color:var(--brand);}
+  h3{font-size:21px;margin:26px 0 10px;color:var(--navy);}
+  h4{font-size:16.5px;margin:18px 0 6px;color:var(--brand-2);font-family:'Inter';font-weight:700;}
+  .lead-in{color:var(--slate-light);font-size:17px;margin-bottom:18px;}
+
+  .callout{background:var(--canvas);border-left:4px solid var(--brand);border-radius:0 10px 10px 0;padding:18px 22px;margin:18px 0;}
+  .callout.gold{border-left-color:var(--silver);}
+  .callout .k{font-weight:700;color:var(--navy);display:block;margin-bottom:4px;}
+  .analogy{background:linear-gradient(135deg,var(--navy),var(--slate));color:#eef3f8;border-radius:14px;padding:24px 26px;margin:20px 0;}
+  .analogy .t{font-family:'Playfair Display',serif;font-size:18px;color:var(--brand-light);margin-bottom:8px;}
+  .analogy p{color:rgba(238,243,248,.9);margin:0;}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;}
+  th,td{text-align:left;padding:11px 14px;border:1px solid var(--line);vertical-align:top;}
+  th{background:var(--navy);color:#fff;font-family:'Inter';font-weight:600;font-size:13px;}
+  tr:nth-child(even) td{background:var(--canvas);}
+
+  ul.check{list-style:none;margin:12px 0;}
+  ul.check li{position:relative;padding-left:30px;margin-bottom:10px;}
+  ul.check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800;}
+  ul.ask{list-style:none;margin:10px 0;}
+  ul.ask li{position:relative;padding-left:26px;margin-bottom:9px;}
+  ul.ask li::before{content:"?";position:absolute;left:0;top:0;color:var(--brand);font-weight:800;}
+
+  .le-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0;}
+  .le-card .h{background:var(--navy);color:#fff;padding:10px 16px;font-weight:600;font-size:14px;}
+  .le-card .b{padding:14px 16px;font-size:14.5px;}
+  .le-card .b div{padding:6px 0;border-bottom:1px solid var(--line);}
+  .le-card .b div:last-child{border-bottom:none;}
+
+  .cta{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:16px;padding:34px 36px;text-align:center;margin-top:10px;}
+  .cta h3{color:#fff;font-size:24px;margin:0 0 10px;}
+  .cta p{color:rgba(255,255,255,.9);margin:0 auto 6px;max-width:520px;}
+  .cta .link{display:inline-block;margin-top:14px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:12px 22px;text-decoration:none;}
+
+  .disc{font-size:12px;color:var(--slate-light);border-top:1px solid var(--line);margin-top:30px;padding-top:16px;line-height:1.55;}
+  .pg-foot{font-size:11px;color:var(--silver);text-align:center;margin-top:30px;letter-spacing:.04em;}
+
+  @media print{
+    body{background:#fff;font-size:12pt;}
+    .page{margin:0;max-width:none;padding:0.7in 0.8in;page-break-after:always;}
+    .page + .page{margin-top:0;}
+    .cover{min-height:9.5in;display:flex;flex-direction:column;justify-content:center;}
+    .analogy,.cta,.callout,.le-card,table{page-break-inside:avoid;}
+    @page{size:Letter;margin:0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <span class="badge">A FREE FIELD GUIDE · TIM TALKS REAL ESTATE</span>
+  <h1>The Stuck Homeowner's <em>Playbook</em></h1>
+  <p class="sub">If you can't buy, can't move, or you sold waiting for a crash that never came — here's how to think clearly and make your next move with confidence.</p>
+  <div class="by">
+    <div class="name">Timothy George</div>
+    <div class="role">Founder of Infinity Financial Mortgage Corp · 20+ years in mortgage &amp; finance · Featured in Featured Agent Magazine</div>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="page">
+  <span class="eyebrow">Start Here</span>
+  <h2 class="part">You're not stuck for good.</h2>
+  <div class="roof"></div>
+  <p class="lead-in" style="margin-top:18px;">I spent more than two decades on the <em>inside</em> of the mortgage business — underwriting files, reading the fine print most people never see, sitting at the closing table when deals were won or blown. This guide hands you the part that actually matters.</p>
+
+  <p>Most people who feel stuck in housing aren't stuck because they did something wrong. They're stuck because the system is confusing <strong>on purpose</strong>, and nobody ever explained the moving parts in plain English. There are three kinds of stuck:</p>
+  <ul class="check">
+    <li><strong>You can't buy.</strong> You've saved and waited, and the goalposts keep moving.</li>
+    <li><strong>You can't move.</strong> You'd love a change, but your low mortgage rate feels like a handcuff.</li>
+    <li><strong>You sold and waited.</strong> You cashed out for a crash that never came, and now you're second-guessing.</li>
+  </ul>
+  <p>This Playbook walks through all three. But we start with the single most powerful thing you can learn — the one document that controls your whole deal, and the insider secret about it that even most loan officers can't explain simply.</p>
+
+  <div class="callout">
+    <span class="k">How to use this guide</span>
+    Read Part 1 no matter what — it protects you from overpaying. Then jump to the part that fits your situation. Keep it. Bring the questions to your lender. The more you understand, the harder you are to take advantage of.
+  </div>
+</section>
+
+<!-- ============ PART 1 — THE LOAN ESTIMATE ============ -->
+<section class="page">
+  <span class="eyebrow">Part 1 · The Most Important Page in Your Whole Deal</span>
+  <h2 class="part"><span class="num">1.</span> How to read a Loan Estimate like an insider</h2>
+  <div class="roof"></div>
+
+  <p style="margin-top:18px;">When you apply for a mortgage, the law says the lender has to hand you a <strong>Loan Estimate</strong> (the "LE") within 3 business days. It's a 3-page form. It is the single best tool you have for comparing offers and catching games — <em>if</em> you know where to look. Here's the whole thing in plain English.</p>
+
+  <h3>The 3 pages, decoded</h3>
+  <div class="le-card">
+    <div class="h">PAGE 1 — The Snapshot</div>
+    <div class="b">
+      <div><strong>Loan terms:</strong> your loan amount, your interest rate, your monthly principal &amp; interest. Check the boxes that say whether any of these can <em>increase</em> after closing.</div>
+      <div><strong>Projected payments:</strong> what your full monthly payment looks like (loan + taxes + insurance).</div>
+      <div><strong>Costs at closing:</strong> two numbers — your total closing costs, and the actual cash you need to bring.</div>
+    </div>
+  </div>
+  <div class="le-card">
+    <div class="h">PAGE 2 — Where the Money Actually Goes</div>
+    <div class="b">
+      <div><strong>Section A — Origination charges:</strong> what the lender/broker is charging to make the loan. <strong>This is the section to watch.</strong> Points and broker compensation show up here.</div>
+      <div><strong>Section B — Services you can't shop for:</strong> appraisal, credit report. Roughly fixed.</div>
+      <div><strong>Section C — Services you <em>can</em> shop for:</strong> title, settlement. You're allowed to find these cheaper.</div>
+      <div><strong>Taxes, prepaids &amp; escrow:</strong> property taxes and insurance set aside up front. Not a "fee" — it's your money, held in advance.</div>
+    </div>
+  </div>
+  <div class="le-card">
+    <div class="h">PAGE 3 — The Truth-Tellers</div>
+    <div class="b">
+      <div><strong>APR:</strong> your rate <em>plus</em> most of the fees, blended into one number. A big gap between your rate and the APR can mean high fees.</div>
+      <div><strong>Total Interest Percentage (TIP):</strong> how much interest you'll pay over the life of the loan as a percent of what you borrowed.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="k">The 30-second gut check</span>
+    Compare two Loan Estimates side by side using the <strong>same rate</strong>, then look at Section A and "cash to close." Same rate, very different fees = your answer.
+  </div>
+</section>
+
+<!-- ============ PART 1B — BROKER vs LENDER / BPC vs LPC ============ -->
+<section class="page">
+  <span class="eyebrow">Part 1 · The Insider Secret Nobody Explains</span>
+  <h2 class="part">Broker vs. bank — and the comp switch that can save you thousands</h2>
+  <div class="roof"></div>
+
+  <p style="margin-top:18px;">Here's something almost no Realtor, borrower, or even loan officer can explain in plain language — so most people never get to use it. Pay attention, because this one idea can change which offer is actually best for you.</p>
+
+  <p>First, two different kinds of places you can get a mortgage:</p>
+  <ul class="check">
+    <li><strong>A bank or "retail" lender</strong> sells you <em>their own</em> loans. One menu. Whatever they charge is baked in, and you can't see how they're paid.</li>
+    <li><strong>A mortgage broker</strong> shops <em>many</em> lenders to find your best deal — and, by law, has to show you how they're paid. That openness is the borrower's friend.</li>
+  </ul>
+
+  <h3>The part that confuses everyone: how a broker gets paid</h3>
+  <p>A broker can only be paid one of two ways on your loan — and they're allowed to <strong>switch between them to fit YOUR situation</strong>. A bank can't do this. Here are the two ways:</p>
+
+  <h4>1) Borrower-Paid Compensation (you pay the broker)</h4>
+  <p>The broker's fee shows up in <strong>Section A</strong> of your Loan Estimate. You pay it. In exchange, because the lender <em>isn't</em> paying the broker, you usually get a <strong>lower interest rate</strong>.</p>
+
+  <h4>2) Lender-Paid Compensation (the lender pays the broker)</h4>
+  <p>You pay the broker <strong>nothing</strong> out of pocket. The lender pays them instead — and covers that cost with a <strong>slightly higher interest rate</strong>. Your Section A looks cleaner, but the rate is a touch higher.</p>
+
+  <div class="analogy">
+    <div class="t">Think of it like buying a plane ticket ✈️</div>
+    <p><strong>Borrower-Paid</strong> is like paying for your checked bag at the counter: a little money up front, but a cheaper ticket. <strong>Lender-Paid</strong> is the "free bag" fare: nothing extra at the counter, but the ticket itself costs a bit more. Same trip — two ways to pay for it. A broker lets you <em>choose</em> which one is cheaper for <em>your</em> trip. The big airline counter only hands you one fare and never tells you there was another.</p>
+  </div>
+
+  <h3>So which one should you pick? It depends on ONE thing: how long you'll keep the loan.</h3>
+  <table>
+    <tr><th>Your situation</th><th>Usually better</th><th>Why (in plain English)</th></tr>
+    <tr><td>Staying put a long time (5+ years)</td><td><strong>Borrower-Paid</strong></td><td>Pay a little up front to lock a lower rate — and that lower rate saves you money every month for years.</td></tr>
+    <tr><td>Moving or refinancing soon, OR short on cash</td><td><strong>Lender-Paid</strong></td><td>Why pay a fee for a low rate you won't keep long enough to benefit from? Keep your cash, take the slightly higher rate.</td></tr>
+    <tr><td>Not sure / rates likely to drop</td><td><strong>Lender-Paid</strong></td><td>If you'll likely refinance when rates fall, don't buy down a rate you're about to replace.</td></tr>
+  </table>
+
+  <div class="callout gold">
+    <span class="k">Why this is your edge</span>
+    A broker can run your Loan Estimate <em>both ways</em> and let you see, in real numbers, which one wins for your timeline. A bank quietly picks for you and pockets the difference. Same loan amount — sometimes thousands of dollars apart. <strong>This is the question almost nobody knows to ask.</strong>
+  </div>
+
+  <h3>The next-level move: "borrower-paid" that still costs you $0</h3>
+  <p>Here's the part even most loan officers miss. People think it's a simple either/or — pay the broker yourself for a lower rate, <em>or</em> let the lender pay and accept a higher one. But there's a third move, and it's <strong>perfectly within the Dodd-Frank rules</strong>.</p>
+  <p>When the broker takes a <strong>smaller</strong> paycheck on the borrower-paid side, it frees up room in your pricing. The broker can then nudge the rate up <em>just slightly</em> to create a <strong>lender credit</strong> — money the lender hands back at closing — and use that credit to pay your <em>other</em> costs (like title fees, and even the broker's own origination charge). You pay <strong>$0 out of pocket</strong>, and you <em>still</em> end up with a lower rate than if the lender had paid the broker's full commission.</p>
+  <div class="analogy">
+    <div class="t">A real example, simplified 🔑</div>
+    <p>Say full <strong>lender-paid</strong> comp is 2.75% (275 bps) — your rate has to be high enough to cover that. Instead, the broker charges just <strong>1% (100 bps), borrower-paid</strong>, which unlocks a noticeably lower rate. You don't want to pay that 1%, and there's also a <strong>1% title fee</strong>. So we nudge the rate up a hair to throw off a <strong>lender credit</strong> that covers <em>both</em> the 1% title fee <em>and</em> the 1% origination — knocking your cost to <strong>$0</strong>. Your out-of-pocket: zero. Your rate: <strong>still lower</strong> than the full-comp version. Same loan, structured by someone who knows the levers — and fully aligned with Dodd-Frank.</p>
+  </div>
+
+  <h4>Bring these questions to any loan officer</h4>
+  <ul class="ask">
+    <li>"Can you show me this loan <strong>borrower-paid</strong> AND <strong>lender-paid</strong>, side by side?"</li>
+    <li>"At my expected time in this home, which option costs me less overall?"</li>
+    <li>"What's my <strong>break-even</strong> — how many months until paying points pays off?"</li>
+    <li>"Are you a broker or a retail lender? How are you paid on this loan?"</li>
+  </ul>
+</section>
+
+<!-- ============ PART 2 — BUY NOW VS WAIT ============ -->
+<section class="page">
+  <span class="eyebrow">Part 2 · If You Can't Buy</span>
+  <h2 class="part"><span class="num">2.</span> The honest "buy now vs. wait" math</h2>
+  <div class="roof"></div>
+
+  <p style="margin-top:18px;">You've heard "marry the house, date the rate." It's catchy — but let's make it real. The decision isn't about timing the market perfectly. It's about three numbers you can actually figure out.</p>
+
+  <h4>1) The payment, not the price</h4>
+  <p>You don't make a price payment every month — you make a <em>payment</em> payment. A lower price at a higher rate can cost more per month than a higher price at a lower rate. Always compare the <strong>monthly payment</strong>, not the sticker.</p>
+
+  <h4>2) The cost of waiting</h4>
+  <p>If you wait a year, two things can move: <strong>price</strong> and <strong>rate</strong>. If prices rise 4% on a $400,000 home, that's $16,000 more — plus a bigger down payment to match. Waiting for a lower rate only wins if prices don't eat the savings first. Run both.</p>
+
+  <h4>3) The refinance escape hatch</h4>
+  <p>You're not married to your rate. If you buy now and rates fall later, you refinance. You can't go back and buy at last year's price, but you can almost always lower a rate. That asymmetry matters.</p>
+
+  <div class="callout">
+    <span class="k">The real question</span>
+    Not "is this the bottom?" — nobody knows that. The real question is: "Does owning this specific home, at this specific payment, fit my life and budget for the next few years?" If yes, timing is secondary.
+  </div>
+</section>
+
+<!-- ============ PART 3 — CAN'T MOVE ============ -->
+<section class="page">
+  <span class="eyebrow">Part 3 · If You Can't Move</span>
+  <h2 class="part"><span class="num">3.</span> Breaking the golden-handcuff (the right way)</h2>
+  <div class="roof"></div>
+
+  <p style="margin-top:18px;">You've got a low rate and you feel trapped. That feeling is real — but "I can never move" is usually false. Let's run the trade-off honestly instead of letting the fear decide.</p>
+
+  <h4>Don't compare rates — compare lives</h4>
+  <p>The handcuff math isn't "my 3% vs. today's 6%." It's "the <strong>total monthly cost and the life</strong> I have now vs. the one I'd have after moving." A bigger home that ends a daily 90-minute commute, or a smaller home that erases a payment you can't afford, can be worth a higher rate.</p>
+
+  <h4>Run the blended number</h4>
+  <table>
+    <tr><th>Question to answer</th><th>Why it matters</th></tr>
+    <tr><td>What's my new <em>total</em> payment (new price, new rate, new taxes)?</td><td>This is the real number — not the rate alone.</td></tr>
+    <tr><td>How much equity do I free up by selling?</td><td>That cash can lower the new loan and soften the rate jump.</td></tr>
+    <tr><td>What is staying actually costing me?</td><td>Commute, space, stress, repairs — "free" rent on a low rate isn't free if life is on hold.</td></tr>
+  </table>
+
+  <div class="callout gold">
+    <span class="k">When the math says go</span>
+    If the equity you've built + the life improvement outweighs the higher payment over your real timeline, the low rate was never a handcuff — it was a head start. Sometimes the smart move is to use it.
+  </div>
+</section>
+
+<!-- ============ PART 4 — SOLD AND WAITING ============ -->
+<section class="page">
+  <span class="eyebrow">Part 4 · If You Sold and Waited</span>
+  <h2 class="part"><span class="num">4.</span> The re-entry plan when you're sitting in cash</h2>
+  <div class="roof"></div>
+
+  <p style="margin-top:18px;">You sold expecting a crash. It didn't come the way you thought. Now you're renting, watching prices, and feeling like the system outsmarted you. Take a breath — you are <strong>not</strong> behind. You're liquid, and liquid means options. Most people would trade places with you.</p>
+
+  <h4>Don't make a panic move</h4>
+  <p>The worst decision now is an emotional one — either jumping back in at the top out of FOMO, or freezing forever out of regret. Neither is a plan. This is.</p>
+
+  <ul class="check">
+    <li><strong>Define your "good enough."</strong> Decide the home, payment, and area that would make you genuinely happy — not the perfect bottom-tick, the right <em>life</em>.</li>
+    <li><strong>Protect the cash.</strong> While you wait, your down-payment money should be working safely (high-yield savings, short Treasuries) — not sitting idle losing to inflation.</li>
+    <li><strong>Get pre-approved before you shop.</strong> Know your real number and what each rate does to your payment, so you can move fast and calm when the right home appears.</li>
+    <li><strong>Buy on <em>your</em> trigger, not the headlines.</strong> When a home fits your life and the payment fits your budget, that's your signal — regardless of what the market "might" do.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="k">The reframe</span>
+    You didn't lose by selling. You converted a house into options. The job now is to spend those options wisely — on a home and a payment that fit your life — instead of spending them on regret.
+  </div>
+</section>
+
+<!-- ============ CLOSE / CTA ============ -->
+<section class="page">
+  <span class="eyebrow">Your Next Step</span>
+  <h2 class="part">Want me to look at <em>your</em> situation?</h2>
+  <div class="roof"></div>
+
+  <p style="margin-top:18px;">This guide gives you the map. If you want a real person to walk your specific numbers with you — your Loan Estimate, your buy/wait/move decision — that's exactly what I do, with no loan to sell you and no pressure.</p>
+
+  <div class="cta">
+    <h3>Two ways I can help</h3>
+    <p><strong>Loan Estimate Decode</strong> — send me your LE and I'll walk it line by line, including the borrower-paid vs. lender-paid question, so you know what's negotiable.</p>
+    <p style="margin-top:10px;"><strong>Strategy &amp; Coaching Session</strong> — 45 minutes on your buy/wait/move decision, in plain English.</p>
+    <a class="link" href="https://timtalksrealestate.com/#work">timtalksrealestate.com</a>
+  </div>
+
+  <p style="margin-top:24px;">And if you're not ready for that yet — just keep watching. Every week I decode what's really happening in housing for regular people on YouTube.</p>
+  <p style="text-align:center;margin-top:8px;"><strong>youtube.com/@TimTalksRealEstate</strong></p>
+
+  <p class="disc"><strong>Important:</strong> This Playbook is general education from someone with 20+ years of mortgage and finance experience. It is <strong>not</strong> financial, mortgage, legal, or tax advice, and it does not create any client or lending relationship. Timothy George is the founder of Infinity Financial Mortgage Corporation; this content is independent educational material and is not a loan offer or solicitation. Every situation is different — confirm specifics with a currently-licensed professional before you act. Coaching is educational; I don't originate loans, take referral fees, or sell your information.</p>
+  <div class="pg-foot">© 2026 Tim Talks Real Estate · Timothy George · The Stuck Homeowner's Playbook</div>
+</section>
+
+</body>
+</html>

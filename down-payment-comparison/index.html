@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How Much Should You Put Down? Down-Payment Comparison — Tim Talks Real Estate</title>
+<meta name="description" content="See 3%, 5%, 10%, and 20% down side by side — payment, PMI, cash needed, and when PMI drops off. Stop guessing how much to put down on a house." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e2a49; --navy-2:#123356; --slate:#2f4359; --slate-light:#5c6b7c; --steel:#7a8794;
+    --brand:#1c5a9e; --brand-2:#15487e; --brand-light:#6fa8dc; --silver:#a7abb0;
+    --canvas:#eef3f8; --paper:#fff; --green:#2f7a5f;
+    --line:rgba(14,42,73,0.10);
+    --shadow-card:0 2px 12px rgba(14,42,73,.07),0 1px 3px rgba(14,42,73,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--navy);background:var(--canvas);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15;}
+  a{color:inherit;}
+  .container{max-width:1080px;margin:0 auto;padding:0 22px;}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);}
+
+  header.nav{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:13px 22px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);}
+  .brand-ic{width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(120deg,var(--brand),var(--silver));border-radius:8px;}
+  .brand-ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;}
+  .brand-tx{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+  .brand-tx span{color:var(--brand);}
+  .nav-back{font-size:13.5px;font-weight:600;color:var(--slate);text-decoration:none;}
+  .nav-back:hover{color:var(--brand);}
+
+  .hd{background:radial-gradient(700px 360px at 80% 0,rgba(111,168,220,.14),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy-2));color:var(--canvas);padding:46px 0 38px;}
+  .hd .eyebrow{color:var(--brand-light);}
+  .hd h1{color:#fff;font-size:clamp(27px,4vw,40px);margin:10px 0 10px;}
+  .hd h1 em{color:var(--brand-light);font-style:normal;}
+  .hd p{color:rgba(238,243,248,.8);font-size:16px;max-width:660px;}
+
+  .wrap{padding:30px 0 60px;}
+  .inputs{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-card);margin:-30px auto 26px;}
+  .inrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media(max-width:780px){.inrow{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:440px){.inrow{grid-template-columns:1fr;}}
+  .fld label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--slate);margin-bottom:6px;}
+  .iw{position:relative;}
+  .iw .pre{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--slate-light);font-weight:600;font-size:14px;pointer-events:none;}
+  .iw .suf{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--slate-light);font-size:13px;pointer-events:none;}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;color:var(--navy);background:var(--paper);}
+  input.pad{padding-left:25px;}
+  input:focus,select:focus{outline:none;border-color:var(--brand);}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media(max-width:880px){.cards{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.cards{grid-template-columns:1fr;}}
+  .dp{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 20px;box-shadow:var(--shadow-card);position:relative;transition:transform .2s;}
+  .dp:hover{transform:translateY(-3px);}
+  .dp.best{border:2px solid var(--brand);}
+  .dp .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;white-space:nowrap;}
+  .dp h3{font-size:30px;color:var(--navy);text-align:center;}
+  .dp .cash{text-align:center;color:var(--slate-light);font-size:13px;margin-bottom:16px;}
+  .dp .cash b{color:var(--brand);font-size:15px;}
+  .dp .pay{text-align:center;font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--navy);}
+  .dp .paylab{text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--steel);margin-bottom:16px;}
+  .dp .ln{display:flex;justify-content:space-between;font-size:13.5px;padding:8px 0;border-top:1px solid var(--line);}
+  .dp .ln .k{color:var(--slate-light);}
+  .dp .ln .v{font-weight:600;color:var(--navy);}
+  .dp .ln .v.pmi{color:var(--brand);}
+  .dp .ln .v.none{color:var(--green);}
+
+  .insight{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:24px 26px;box-shadow:var(--shadow-card);}
+  .insight h3{font-size:19px;margin-bottom:10px;}
+  .insight p{color:var(--slate);font-size:14.5px;margin-bottom:10px;}
+  .insight strong{color:var(--navy);}
+  .insight .hl{color:var(--brand);font-weight:700;}
+
+  .cta{max-width:760px;margin:30px auto 0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:16px;padding:30px;text-align:center;}
+  .cta h3{color:#fff;font-size:22px;margin-bottom:8px;}
+  .cta p{color:rgba(255,255,255,.9);margin-bottom:16px;font-size:15px;}
+  .cta a{display:inline-block;background:#fff;color:var(--brand-2);font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;}
+  footer{background:var(--navy);color:rgba(238,243,248,.6);padding:30px 0;text-align:center;font-size:12.5px;margin-top:50px;}
+  footer a{color:var(--brand-light);text-decoration:none;}
+  .disc{max-width:760px;margin:24px auto 0;font-size:11.5px;color:var(--steel);line-height:1.5;text-align:center;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <span class="brand-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span>
+      <span class="brand-tx">Tim Talks <span>Real Estate</span></span>
+    </a>
+    <a class="nav-back" href="/tools">← All Tools</a>
+  </div>
+</header>
+
+<section class="hd">
+  <div class="container">
+    <span class="eyebrow">Free Tool · No Email Required</span>
+    <h1>How much should you <em>actually</em> put down?</h1>
+    <p>Everyone says "20% to avoid PMI" — but is draining your savings worth it? See 3%, 5%, 10%, and 20% side by side: the payment, the PMI, the cash you'd need, and exactly when PMI disappears.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="container">
+    <div class="inputs">
+      <div class="inrow">
+        <div class="fld"><label>Home price</label><div class="iw"><span class="pre">$</span><input class="pad" id="price" type="number" value="400000"></div></div>
+        <div class="fld"><label>Interest rate</label><div class="iw"><input id="rate" type="number" step="0.01" value="6.6"><span class="suf">%</span></div></div>
+        <div class="fld"><label>Loan term</label><select id="term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+        <div class="fld"><label>Credit score</label><select id="credit">
+          <option value="0.95">760+</option><option value="1.05">720–759</option><option value="1.15" selected>680–719</option><option value="1.30">640–679</option><option value="1.50">620–639</option>
+        </select></div>
+        <div class="fld"><label>Property tax / yr</label><div class="iw"><span class="pre">$</span><input class="pad" id="tax" type="number" value="4800"></div></div>
+        <div class="fld"><label>Home insurance / yr</label><div class="iw"><span class="pre">$</span><input class="pad" id="ins" type="number" value="1400"></div></div>
+        <div class="fld"><label>HOA / month</label><div class="iw"><span class="pre">$</span><input class="pad" id="hoa" type="number" value="0"></div></div>
+      </div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="insight" id="insight"></div>
+
+    <div class="cta">
+      <h3>Not sure which one is right for you?</h3>
+      <p>The best answer depends on your cash, your timeline, and your goals. Grab the free Playbook — or book a coaching session and we'll run your real numbers together.</p>
+      <a href="/#playbook">Get the Free Playbook →</a>
+    </div>
+
+    <p class="disc">Estimates for education only — not a loan offer or financial/mortgage advice. Uses standard conventional-loan PMI tiers adjusted for credit; FHA, VA, and lender-specific pricing differ. PMI drop-off assumes you reach 20% equity through normal payments (home-value changes not modeled).</p>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    © 2026 Tim Talks Real Estate · Timothy George · <a href="/">timtalksrealestate.com</a> · <a href="https://www.youtube.com/@TimTalksRealEstate" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</footer>
+
+<script>
+  var PCTS=[3,5,10,20];
+  function $(id){return document.getElementById(id);}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function monthlyPI(p,ar,ty){var r=ar/100/12,n=ty*12;if(r===0)return p/n;return p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}
+
+  function scenario(pct){
+    var price=+$('price').value||0, rate=+$('rate').value||0, term=+$('term').value||30,
+        tax=+$('tax').value||0, ins=+$('ins').value||0, hoa=+$('hoa').value||0, mult=+$('credit').value;
+    var down=price*pct/100, loan=price-down, ltv=price>0?loan/price*100:0;
+    var requiresPMI=ltv>80, pmiRate=0;
+    if(requiresPMI){ if(ltv>95)pmiRate=0.012; else if(ltv>90)pmiRate=0.0090; else if(ltv>85)pmiRate=0.0065; else pmiRate=0.0045; pmiRate*=mult; }
+    var pi=monthlyPI(loan,rate,term), pmi=requiresPMI?loan*pmiRate/12:0;
+    var total=pi+pmi+tax/12+ins/12+hoa;
+    var dropM=0;
+    if(requiresPMI){var r=rate/100/12,n=term*12,bal=loan,m=0;while(bal>price*0.80&&m<n){bal-=(pi-bal*r);m++;}dropM=m;}
+    return {pct:pct,down:down,loan:loan,ltv:ltv,pi:pi,pmi:pmi,total:total,dropM:dropM,
+            totalInt:pi*term*12-loan, pmiCost:pmi*dropM};
+  }
+
+  function render(){
+    var data=PCTS.map(scenario), html='';
+    data.forEach(function(s){
+      var best=s.pct===20;
+      html+='<div class="dp'+(best?' best':'')+'">';
+      if(best) html+='<span class="tag">No PMI</span>';
+      html+='<h3>'+s.pct+'%</h3>';
+      html+='<div class="cash">cash down: <b>'+money(s.down)+'</b></div>';
+      html+='<div class="pay">'+money(s.total)+'</div><div class="paylab">per month</div>';
+      html+='<div class="ln"><span class="k">Principal &amp; interest</span><span class="v">'+money(s.pi)+'</span></div>';
+      html+='<div class="ln"><span class="k">PMI / month</span><span class="v '+(s.pmi>0?'pmi':'none')+'">'+(s.pmi>0?money(s.pmi):'None ✓')+'</span></div>';
+      html+='<div class="ln"><span class="k">Loan amount</span><span class="v">'+money(s.loan)+'</span></div>';
+      html+='<div class="ln"><span class="k">PMI gone in</span><span class="v">'+(s.dropM>0?(Math.floor(s.dropM/12)+'yr '+(s.dropM%12)+'mo'):'—')+'</span></div>';
+      html+='<div class="ln"><span class="k">Total interest</span><span class="v">'+money(s.totalInt)+'</span></div>';
+      html+='</div>';
+    });
+    $('cards').innerHTML=html;
+
+    var lo=data[0], hi=data[data.length-1], mid=data[2]; // 3%, 20%, 10%
+    var payGap=lo.total-hi.total, cashGap=hi.down-lo.down;
+    var ins='<h3>So… what does this actually mean?</h3>';
+    ins+='<p>Putting <strong>20% down ('+money(hi.down)+')</strong> instead of <strong>3% ('+money(lo.down)+')</strong> drops your monthly payment by <span class="hl">'+money(payGap)+'/mo</span> and skips PMI entirely — but it ties up <span class="hl">'+money(cashGap)+' more cash</span> up front.</p>';
+    ins+='<p>The middle ground — <strong>10% down</strong> — carries PMI of <strong>'+money(mid.pmi)+'/mo</strong> for about <strong>'+(mid.dropM>0?(Math.floor(mid.dropM/12)+' yr '+(mid.dropM%12)+' mo'):'—')+'</strong> until it drops off (roughly <strong>'+money(mid.pmiCost)+'</strong> in total PMI), while keeping <strong>'+money(hi.down-mid.down)+'</strong> in your pocket versus going all the way to 20%.</p>';
+    ins+='<p><strong>The insider truth:</strong> 20% down isn\'t a magic rule — it\'s just the line where PMI stops. If keeping cash for emergencies, furniture, or repairs matters more to you than the lowest possible payment, a smaller down payment can be the smarter move. PMI is temporary; being house-poor is painful.</p>';
+    $('insight').innerHTML=ins;
+  }
+
+  ['price','rate','term','credit','tax','ins','hoa'].forEach(function(id){$(id).addEventListener('input',render);});
+  render();
+</script>
+</body>
+</html>

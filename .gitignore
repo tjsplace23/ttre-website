@@ -1,0 +1,27 @@
+# Secrets — never commit
+.env
+.env.*
+*credentials*
+*-secrets.txt
+*.key
+wp-config.php
+config.json
+
+# WordPress core / server backups (not part of the custom build)
+public_html/
+wp-admin/
+wp-includes/
+wp-content/
+server-backup-*/
+*.zip
+
+# Local dev config
+.claude/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+desktop.ini
+*.swp
+*.bak
+*~

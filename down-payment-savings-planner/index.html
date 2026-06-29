@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Down-Payment Savings Planner — How Long Until You Can Buy? — Tim Talks Real Estate</title>
+<meta name="description" content="See how long it takes to save your down payment in a regular savings account, a high-yield savings account, or Bitcoin — with an honest look at the risk." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e2a49; --navy-2:#123356; --slate:#2f4359; --slate-light:#5c6b7c; --steel:#7a8794;
+    --brand:#1c5a9e; --brand-2:#15487e; --brand-light:#6fa8dc; --silver:#a7abb0;
+    --canvas:#eef3f8; --paper:#fff; --green:#2f7a5f; --btc:#f7931a; --red:#b54545;
+    --line:rgba(14,42,73,0.10);
+    --shadow-card:0 2px 12px rgba(14,42,73,.07),0 1px 3px rgba(14,42,73,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--navy);background:var(--canvas);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15;}
+  a{color:inherit;}
+  .container{max-width:1080px;margin:0 auto;padding:0 22px;}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);}
+
+  header.nav{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:13px 22px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);}
+  .brand-ic{width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(120deg,var(--brand),var(--silver));border-radius:8px;}
+  .brand-ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;}
+  .brand-tx{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+  .brand-tx span{color:var(--brand);}
+  .nav-back{font-size:13.5px;font-weight:600;color:var(--slate);text-decoration:none;}
+  .nav-back:hover{color:var(--brand);}
+
+  .hd{background:radial-gradient(700px 360px at 80% 0,rgba(111,168,220,.14),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy-2));color:var(--canvas);padding:46px 0 38px;}
+  .hd .eyebrow{color:var(--brand-light);}
+  .hd h1{color:#fff;font-size:clamp(27px,4vw,40px);margin:10px 0 10px;}
+  .hd h1 em{color:var(--brand-light);font-style:normal;}
+  .hd p{color:rgba(238,243,248,.8);font-size:16px;max-width:660px;}
+
+  .wrap{padding:30px 0 60px;}
+  .inputs{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-card);margin:-30px auto 14px;}
+  .inrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  @media(max-width:720px){.inrow{grid-template-columns:1fr 1fr;}}
+  @media(max-width:440px){.inrow{grid-template-columns:1fr;}}
+  .fld label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--slate);margin-bottom:6px;}
+  .iw{position:relative;}
+  .iw .pre{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--slate-light);font-weight:600;font-size:14px;pointer-events:none;}
+  .iw .suf{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--slate-light);font-size:13px;pointer-events:none;}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;color:var(--navy);background:var(--paper);}
+  input.pad{padding-left:25px;}
+  input:focus,select:focus{outline:none;border-color:var(--brand);}
+  .goal{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:24px;box-shadow:var(--shadow-card);}
+  .goal span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--steel);}
+  .goal b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:var(--brand);margin-top:2px;}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:820px){.cards{grid-template-columns:1fr;max-width:460px;margin:0 auto;}}
+  .pl{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 22px;box-shadow:var(--shadow-card);}
+  .pl.btc{border:2px solid var(--btc);}
+  .pl .top{display:flex;align-items:center;gap:9px;margin-bottom:4px;}
+  .pl .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;}
+  .pl h3{font-size:18px;}
+  .pl .apy{font-size:12.5px;color:var(--slate-light);margin-bottom:16px;}
+  .pl .time{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--navy);line-height:1.1;}
+  .pl .timelab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--steel);margin-bottom:14px;}
+  .pl .ln{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-top:1px solid var(--line);}
+  .pl .ln .k{color:var(--slate-light);}.pl .ln .v{font-weight:600;color:var(--navy);}
+  .btcfld{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
+  .btcbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .bb{padding:5px 10px;border:1px solid var(--line);background:var(--canvas);border-radius:999px;font-size:12px;font-weight:600;color:var(--slate);cursor:pointer;}
+  .bb:hover{border-color:var(--btc);color:var(--btc);}
+
+  .warn{margin-top:26px;background:#fff3ee;border:1px solid #f6c9b3;border-left:4px solid var(--btc);border-radius:0 12px 12px 0;padding:22px 24px;}
+  .warn h3{font-size:18px;margin-bottom:8px;color:#9a4d12;}
+  .warn p{color:#7a4a2a;font-size:14px;margin-bottom:8px;}
+  .warn strong{color:#9a4d12;}
+
+  .cta{max-width:760px;margin:28px auto 0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:16px;padding:30px;text-align:center;}
+  .cta h3{color:#fff;font-size:22px;margin-bottom:8px;}
+  .cta p{color:rgba(255,255,255,.9);margin-bottom:16px;font-size:15px;}
+  .cta a{display:inline-block;background:#fff;color:var(--brand-2);font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;}
+  footer{background:var(--navy);color:rgba(238,243,248,.6);padding:30px 0;text-align:center;font-size:12.5px;margin-top:50px;}
+  footer a{color:var(--brand-light);text-decoration:none;}
+  .disc{max-width:760px;margin:24px auto 0;font-size:11.5px;color:var(--steel);line-height:1.5;text-align:center;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <span class="brand-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span>
+      <span class="brand-tx">Tim Talks <span>Real Estate</span></span>
+    </a>
+    <a class="nav-back" href="/tools">← All Tools</a>
+  </div>
+</header>
+
+<section class="hd">
+  <div class="container">
+    <span class="eyebrow">Free Tool · No Email Required</span>
+    <h1>How long until you can <em>actually buy?</em></h1>
+    <p>Set your down-payment goal, your monthly savings, and see how long it takes in a regular savings account, a high-yield account, or Bitcoin — with a straight-talk look at the risk of each.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="container">
+    <div class="inputs">
+      <div class="inrow">
+        <div class="fld"><label>Target home price</label><div class="iw"><span class="pre">$</span><input class="pad" id="price" type="number" value="400000"></div></div>
+        <div class="fld"><label>Down payment goal</label><div class="iw"><input id="dpct" type="number" step="0.5" value="20"><span class="suf">%</span></div></div>
+        <div class="fld"><label>Already saved</label><div class="iw"><span class="pre">$</span><input class="pad" id="saved" type="number" value="8000"></div></div>
+        <div class="fld"><label>Saving per month</label><div class="iw"><span class="pre">$</span><input class="pad" id="monthly" type="number" value="600"></div></div>
+        <div class="fld"><label>High-yield savings APY</label><div class="iw"><input id="hysa" type="number" step="0.1" value="4.5"><span class="suf">%</span></div></div>
+        <div class="fld"><label>Bitcoin assumed growth/yr</label><div class="iw"><input id="btc" type="number" step="1" value="20"><span class="suf">%</span></div></div>
+      </div>
+    </div>
+
+    <div class="goal"><span>Your down-payment goal</span><b id="goalAmt">$80,000</b></div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="warn">
+      <h3>⚠️ Real talk about saving a down payment in Bitcoin</h3>
+      <p>I'm not going to sugarcoat this. Bitcoin <strong>can and does drop 50–80%</strong>, and it can stay down for years. If you're buying a home in the next few years, that's the worst-case scenario: the market dips right when you need the cash, and you end up with <strong>less than you put in</strong> — and no house.</p>
+      <p>Money you need <strong>within ~5 years</strong> generally does <em>not</em> belong in something this volatile. A high-yield savings account won't make you rich, but it'll be there — every dollar — the day you find your home. That certainty is worth a lot when a down payment is on the line. Only you can decide how much risk fits your timeline.</p>
+    </div>
+
+    <div class="cta">
+      <h3>Want a real plan to get to "ready"?</h3>
+      <p>Grab the free Stuck Homeowner's Playbook — or book a coaching session and we'll map your path to the closing table.</p>
+      <a href="/#playbook">Get the Free Playbook →</a>
+    </div>
+
+    <p class="disc">Estimates for education only — not financial, investment, or mortgage advice. Savings projections assume steady contributions and a constant rate of return; real returns vary, and Bitcoin in particular is highly volatile and could lose value. Past performance does not predict future results. The "assumed growth" figure is a hypothetical you choose, not a forecast.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    © 2026 Tim Talks Real Estate · Timothy George · <a href="/">timtalksrealestate.com</a> · <a href="https://www.youtube.com/@TimTalksRealEstate" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</footer>
+
+<script>
+  function $(id){return document.getElementById(id);}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function fmtTime(m){
+    if(m===0) return 'Already there! 🎉';
+    if(m>=600) return '50+ yrs';
+    var y=Math.floor(m/12),mo=m%12;
+    return (y>0?y+' yr ':'')+(mo>0?mo+' mo':(y>0?'':'0 mo'));
+  }
+  function project(start,monthly,annualRate,target){
+    if(start>=target) return {m:0,end:start};
+    var r=annualRate/100/12, bal=start, m=0;
+    while(bal<target && m<600){ bal=bal*(1+r)+monthly; m++; }
+    return {m:m,end:bal};
+  }
+  function setBtc(v){$('btc').value=v;render();}
+
+  function card(name,abbr,color,apy,res,target,isBtc){
+    var contributed=(+$('saved').value||0)+(+$('monthly').value||0)*res.m;
+    var growth=Math.max(0,res.end-contributed);
+    var h='<div class="pl'+(isBtc?' btc':'')+'">';
+    h+='<div class="top"><span class="ic" style="background:'+color+'">'+abbr+'</span><h3>'+name+'</h3></div>';
+    h+='<div class="apy">'+apy+'</div>';
+    h+='<div class="time">'+fmtTime(res.m)+'</div><div class="timelab">to reach your goal</div>';
+    h+='<div class="ln"><span class="k">You\'ll contribute</span><span class="v">'+money(contributed)+'</span></div>';
+    h+='<div class="ln"><span class="k">Growth earns</span><span class="v">'+money(growth)+'</span></div>';
+    if(isBtc){
+      h+='<div class="btcfld"><label style="font-size:11px;font-weight:600;color:#9a4d12;text-transform:uppercase;letter-spacing:.05em;">Try an assumption</label>';
+      h+='<div class="btcbtns"><span class="bb" onclick="setBtc(0)">Flat 0%</span><span class="bb" onclick="setBtc(15)">15%</span><span class="bb" onclick="setBtc(30)">30%</span><span class="bb" onclick="setBtc(50)">50%</span></div></div>';
+    }
+    h+='</div>';
+    return h;
+  }
+
+  function render(){
+    var price=+$('price').value||0, dpct=+$('dpct').value||0, target=price*dpct/100;
+    var saved=+$('saved').value||0, monthly=+$('monthly').value||0;
+    var hysa=+$('hysa').value||0, btc=+$('btc').value||0;
+    $('goalAmt').textContent=money(target);
+    var html='';
+    html+=card('Regular Savings','$','#7a8794','~0.5% APY (big-bank)',project(saved,monthly,0.5,target),target,false);
+    html+=card('High-Yield Savings','%','#1c5a9e',(hysa.toFixed(1))+'% APY (online bank)',project(saved,monthly,hysa,target),target,false);
+    html+=card('Bitcoin','₿','#f7931a','assumed '+btc+'%/yr · high risk',project(saved,monthly,btc,target),target,true);
+    $('cards').innerHTML=html;
+  }
+  ['price','dpct','saved','monthly','hysa','btc'].forEach(function(id){$(id).addEventListener('input',render);});
+  render();
+</script>
+</body>
+</html>

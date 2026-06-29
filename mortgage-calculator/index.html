@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mortgage Payment Calculator (with the MI most calculators hide) — Tim Talks Real Estate</title>
+<meta name="description" content="The real monthly payment — FHA, Conventional, or VA — including the mortgage insurance (PMI/MIP) most calculators quietly leave out. Built by a 20-year mortgage insider." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e2a49; --navy-2:#123356; --slate:#2f4359; --slate-light:#5c6b7c; --steel:#7a8794;
+    --brand:#1c5a9e; --brand-2:#15487e; --brand-light:#6fa8dc; --silver:#a7abb0;
+    --canvas:#eef3f8; --paper:#fff; --green:#2f7a5f; --red:#b54545;
+    --line:rgba(14,42,73,0.10); --radius:12px;
+    --shadow-card:0 2px 12px rgba(14,42,73,.07),0 1px 3px rgba(14,42,73,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--navy);background:var(--canvas);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15;}
+  a{color:inherit;}
+  .container{max-width:1080px;margin:0 auto;padding:0 22px;}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);}
+
+  /* nav */
+  header.nav{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:13px 22px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);}
+  .brand-ic{width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(120deg,var(--brand),var(--silver));border-radius:8px;}
+  .brand-ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;}
+  .brand-tx{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+  .brand-tx span{color:var(--brand);}
+  .nav-back{font-size:13.5px;font-weight:600;color:var(--slate);text-decoration:none;}
+  .nav-back:hover{color:var(--brand);}
+
+  /* hero */
+  .hd{background:radial-gradient(700px 360px at 80% 0,rgba(111,168,220,.14),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy-2));color:var(--canvas);padding:46px 0 38px;}
+  .hd .eyebrow{color:var(--brand-light);}
+  .hd h1{color:#fff;font-size:clamp(27px,4vw,40px);margin:10px 0 10px;}
+  .hd h1 em{color:var(--brand-light);font-style:normal;}
+  .hd p{color:rgba(238,243,248,.8);font-size:16px;max-width:640px;}
+
+  /* loan type tabs */
+  .wrap{padding:30px 0 60px;}
+  .tabs{display:flex;gap:8px;background:var(--paper);padding:6px;border-radius:12px;box-shadow:var(--shadow-card);max-width:460px;margin:-30px auto 26px;position:relative;}
+  .tab{flex:1;text-align:center;padding:11px 8px;border-radius:8px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--slate);border:none;background:none;font-family:inherit;transition:all .2s;}
+  .tab.active{background:var(--brand);color:#fff;}
+  .tab:not(.active):hover{background:var(--canvas);}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;}
+  @media(max-width:860px){.grid{grid-template-columns:1fr;}}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow-card);}
+  .card h2{font-size:20px;margin-bottom:4px;}
+  .card .sub{color:var(--slate-light);font-size:13.5px;margin-bottom:20px;}
+
+  .fld{margin-bottom:16px;}
+  .fld label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--slate);margin-bottom:6px;}
+  .iw{position:relative;}
+  .iw .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--slate-light);font-weight:600;font-size:14px;pointer-events:none;}
+  .iw .suf{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--slate-light);font-size:13px;pointer-events:none;}
+  input,select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;color:var(--navy);background:var(--paper);}
+  input.pad{padding-left:26px;}
+  input:focus,select:focus{outline:none;border-color:var(--brand);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:480px){.row2{grid-template-columns:1fr;}}
+  .dpbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .dpb{padding:6px 11px;border:1px solid var(--line);background:var(--canvas);border-radius:999px;font-size:12.5px;font-weight:600;color:var(--slate);cursor:pointer;}
+  .dpb:hover{border-color:var(--brand);color:var(--brand);}
+  .chk{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;color:var(--slate);}
+  .chk input{width:auto;}
+  .hide{display:none!important;}
+
+  /* result */
+  .res{background:linear-gradient(135deg,var(--navy),var(--brand-2));color:var(--canvas);border-radius:16px;padding:30px;position:relative;overflow:hidden;}
+  .res::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(111,168,220,.2),transparent 70%);}
+  .res .lab{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:rgba(238,243,248,.62);position:relative;}
+  .res .big{font-family:'Playfair Display',serif;font-size:clamp(40px,7vw,56px);font-weight:700;color:var(--brand-light);margin:6px 0 18px;position:relative;letter-spacing:-.02em;}
+  .bd{position:relative;border-top:1px solid rgba(255,255,255,.14);}
+  .bd .li{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px;}
+  .bd .li .k{color:rgba(238,243,248,.8);display:flex;align-items:center;gap:8px;}
+  .bd .li .k .dot{width:9px;height:9px;border-radius:2px;}
+  .bd .li .v{font-weight:600;color:#fff;}
+  .bd .li.mi .v{color:var(--brand-light);}
+  .meta{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;}
+  .meta div{background:rgba(255,255,255,.06);border-radius:10px;padding:11px 13px;}
+  .meta span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:rgba(238,243,248,.55);margin-bottom:3px;}
+  .meta strong{font-size:16px;color:#fff;}
+  .minote{position:relative;margin-top:16px;font-size:12.5px;color:rgba(238,243,248,.7);background:rgba(0,0,0,.16);border-radius:8px;padding:11px 13px;line-height:1.5;}
+  .minote b{color:var(--brand-light);}
+
+  /* MI explainer */
+  .insider{max-width:760px;margin:40px auto 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:24px 26px;box-shadow:var(--shadow-card);}
+  .insider h3{font-size:19px;margin-bottom:8px;}
+  .insider p{color:var(--slate);font-size:14.5px;margin-bottom:10px;}
+  .insider .k{font-weight:700;color:var(--brand);}
+
+  /* cta + foot */
+  .cta{max-width:760px;margin:30px auto 0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:16px;padding:30px;text-align:center;}
+  .cta h3{color:#fff;font-size:22px;margin-bottom:8px;}
+  .cta p{color:rgba(255,255,255,.9);margin-bottom:16px;font-size:15px;}
+  .cta a{display:inline-block;background:#fff;color:var(--brand-2);font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;}
+  footer{background:var(--navy);color:rgba(238,243,248,.6);padding:30px 0;text-align:center;font-size:12.5px;margin-top:50px;}
+  footer a{color:var(--brand-light);text-decoration:none;}
+  .disc{max-width:760px;margin:24px auto 0;font-size:11.5px;color:var(--steel);line-height:1.5;text-align:center;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <span class="brand-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span>
+      <span class="brand-tx">Tim Talks <span>Real Estate</span></span>
+    </a>
+    <a class="nav-back" href="/tools">← All Tools</a>
+  </div>
+</header>
+
+<section class="hd">
+  <div class="container">
+    <span class="eyebrow">Free Tool · No Email Required</span>
+    <h1>The mortgage payment <em>with the MI most calculators hide.</em></h1>
+    <p>Most calculators quietly leave out mortgage insurance — so the number looks smaller than your real payment. This one shows it for FHA, Conventional, and VA, the way a 20-year insider would.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" data-type="conv" onclick="setType('conv')">Conventional</button>
+      <button class="tab" data-type="fha" onclick="setType('fha')">FHA</button>
+      <button class="tab" data-type="va" onclick="setType('va')">VA</button>
+    </div>
+
+    <div class="grid">
+      <!-- INPUTS -->
+      <div class="card">
+        <h2 id="formTitle">Conventional loan</h2>
+        <p class="sub" id="formSub">The most common loan — PMI applies under 20% down and drops off automatically at 20% equity.</p>
+
+        <div class="fld">
+          <label>Home price</label>
+          <div class="iw"><span class="pre">$</span><input class="pad" id="price" type="number" value="450000"></div>
+        </div>
+
+        <div class="fld">
+          <label>Down payment</label>
+          <div class="row2">
+            <div class="iw"><span class="pre">$</span><input class="pad" id="down" type="number" value="45000"></div>
+            <div class="iw"><input id="downpct" type="number" step="0.1" value="10"><span class="suf">%</span></div>
+          </div>
+          <div class="dpbtns" id="dpbtns">
+            <span class="dpb" onclick="setDp(3)">3%</span>
+            <span class="dpb" onclick="setDp(3.5)">3.5%</span>
+            <span class="dpb" onclick="setDp(5)">5%</span>
+            <span class="dpb" onclick="setDp(10)">10%</span>
+            <span class="dpb" onclick="setDp(20)">20%</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="fld">
+            <label>Interest rate</label>
+            <div class="iw"><input id="rate" type="number" step="0.01" value="6.6"><span class="suf">%</span></div>
+          </div>
+          <div class="fld">
+            <label>Loan term</label>
+            <select id="term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select>
+          </div>
+        </div>
+
+        <!-- conventional only -->
+        <div class="fld" id="creditFld">
+          <label>Credit score</label>
+          <select id="credit">
+            <option value="0.95">760+ (best PMI rate)</option>
+            <option value="1.05">720–759</option>
+            <option value="1.15" selected>680–719</option>
+            <option value="1.30">640–679</option>
+            <option value="1.50">620–639</option>
+          </select>
+        </div>
+
+        <!-- VA only -->
+        <div id="vaFlds" class="hide">
+          <div class="fld">
+            <label>VA loan usage</label>
+            <select id="vaUse"><option value="first">First-time use</option><option value="sub">Subsequent use</option></select>
+          </div>
+          <label class="chk"><input type="checkbox" id="vaDisabled"> Disabled veteran (funding fee waived)</label>
+          <label class="chk"><input type="checkbox" id="vaSurviving"> Surviving spouse (funding fee waived)</label>
+        </div>
+
+        <div class="row2">
+          <div class="fld">
+            <label>Property tax / yr</label>
+            <div class="iw"><span class="pre">$</span><input class="pad" id="tax" type="number" value="5400"></div>
+          </div>
+          <div class="fld">
+            <label>Home insurance / yr</label>
+            <div class="iw"><span class="pre">$</span><input class="pad" id="ins" type="number" value="1400"></div>
+          </div>
+        </div>
+        <div class="fld">
+          <label>HOA / month (optional)</label>
+          <div class="iw"><span class="pre">$</span><input class="pad" id="hoa" type="number" value="0"></div>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="res">
+        <div class="lab">Your real monthly payment</div>
+        <div class="big" id="total">$0</div>
+        <div class="bd" id="breakdown"></div>
+        <div class="meta">
+          <div><span>Loan amount</span><strong id="loanAmt">$0</strong></div>
+          <div><span>Down payment</span><strong id="downOut">0%</strong></div>
+          <div><span>Loan-to-value</span><strong id="ltvOut">0%</strong></div>
+          <div><span>Total interest</span><strong id="intOut">$0</strong></div>
+        </div>
+        <div class="minote" id="miNote"></div>
+      </div>
+    </div>
+
+    <!-- MI insider -->
+    <div class="insider">
+      <h3>Why "MI" is the number nobody volunteers</h3>
+      <p><span class="k">Mortgage insurance (MI)</span> protects the <em>lender</em>, not you — but <em>you</em> pay for it whenever you put down less than 20% (on Conventional and FHA loans). It's added to your monthly payment, and most quick calculators leave it out so the number looks friendlier than reality.</p>
+      <p>On a <strong>Conventional</strong> loan, PMI falls off automatically once you reach 20% equity. On an <strong>FHA</strong> loan, the MIP can last the <em>life of the loan</em> if you put down less than 10%. On a <strong>VA</strong> loan, there's no monthly MI at all — just a one-time funding fee. Knowing which is which can be worth thousands. That's the kind of thing I decode every week.</p>
+    </div>
+
+    <div class="cta">
+      <h3>Want me to look at your actual numbers?</h3>
+      <p>Grab the free Stuck Homeowner's Playbook, or send me your Loan Estimate and I'll decode it line by line.</p>
+      <a href="/#playbook">Get the Free Playbook →</a>
+    </div>
+
+    <p class="disc">Estimates for education only — not a loan offer, quote, or financial/mortgage advice. Mortgage insurance rates, taxes, and fees vary by lender, location, and loan program; your actual numbers will differ. PMI/MIP and funding-fee figures use standard industry tiers and may not match a specific lender's pricing.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    © 2026 Tim Talks Real Estate · Timothy George · <a href="/">timtalksrealestate.com</a> · <a href="https://www.youtube.com/@TimTalksRealEstate" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</footer>
+
+<script>
+  var TYPE='conv';
+  function $(id){return document.getElementById(id);}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function monthlyPI(principal, annualRate, termYears){
+    var r=annualRate/100/12, n=termYears*12;
+    if(r===0) return principal/n;
+    return principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  }
+  // keep $ and % down payment in sync
+  function syncFromDollars(){var p=+$('price').value||0,d=+$('down').value||0;$('downpct').value=p>0?(d/p*100).toFixed(1):0;calc();}
+  function syncFromPct(){var p=+$('price').value||0,pct=+$('downpct').value||0;$('down').value=Math.round(p*pct/100);calc();}
+  function setDp(pct){var p=+$('price').value||0;$('downpct').value=pct;$('down').value=Math.round(p*pct/100);calc();}
+
+  function setType(t){
+    TYPE=t;
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.type===t);});
+    $('creditFld').classList.toggle('hide',t!=='conv');
+    $('vaFlds').classList.toggle('hide',t!=='va');
+    var titles={conv:['Conventional loan','The most common loan — PMI applies under 20% down and drops off automatically at 20% equity.'],
+                fha:['FHA loan','Great for lower credit / low down payment. Includes upfront MIP (financed) + monthly MIP.'],
+                va:['VA loan','For eligible veterans — $0 down allowed, no monthly mortgage insurance, just a one-time funding fee.']};
+    $('formTitle').textContent=titles[t][0];$('formSub').textContent=titles[t][1];
+    if(t==='va'){ if(+$('downpct').value>5) setDp(0); }
+    calc();
+  }
+
+  function calc(){
+    var price=+$('price').value||0, down=+$('down').value||0, rate=+$('rate').value||0,
+        term=+$('term').value||30, tax=+$('tax').value||0, ins=+$('ins').value||0, hoa=+$('hoa').value||0;
+    var downPct=price>0?down/price*100:0;
+    var pi=0, mi=0, miLabel='Mortgage insurance', loanAmt=0, ltv=0, note='', totalInterest=0;
+
+    if(TYPE==='conv'){
+      var loan=price-down; ltv=price>0?loan/price*100:0;
+      var requiresPMI=ltv>80, mult=+$('credit').value, pmiRate=0;
+      if(requiresPMI){
+        if(ltv>95)pmiRate=0.012; else if(ltv>90)pmiRate=0.0090; else if(ltv>85)pmiRate=0.0065; else pmiRate=0.0045;
+        pmiRate*=mult;
+      }
+      pi=monthlyPI(loan,rate,term);
+      mi=requiresPMI?loan*pmiRate/12:0; miLabel='PMI';
+      loanAmt=loan; totalInterest=pi*term*12-loan;
+      if(requiresPMI){
+        var r=rate/100/12,n=term*12,bal=loan,m=0;
+        while(bal>price*0.80 && m<n){var intr=bal*r;bal-=(pi-intr);m++;}
+        note='<b>PMI drops off</b> in about '+Math.floor(m/12)+' yr '+(m%12)+' mo (when you hit 20% equity). After that your payment falls by '+money(mi)+'/mo.';
+      } else { note='No PMI — you\'re putting down 20% or more. Nice.'; }
+    }
+    else if(TYPE==='fha'){
+      var baseLoan=price-down; ltv=price>0?baseLoan/price*100:0;
+      var upfront=baseLoan*0.0175, totalLoan=baseLoan+upfront;
+      var mipRate; if(term>15){mipRate=ltv>90?0.0055:0.0050;} else {mipRate=ltv>90?0.0070:0.0045;}
+      pi=monthlyPI(totalLoan,rate,term);
+      mi=baseLoan*mipRate/12; miLabel='FHA MIP';
+      loanAmt=totalLoan; totalInterest=pi*term*12-totalLoan;
+      note=(downPct<10)
+        ? '<b>FHA MIP lasts the life of the loan</b> (down payment under 10%). Put 10%+ down and it drops after 11 years. Upfront MIP of '+money(upfront)+' was financed into your loan.'
+        : '<b>FHA MIP drops after 11 years</b> (down payment 10%+). Upfront MIP of '+money(upfront)+' was financed into your loan.';
+    }
+    else { // VA
+      var baseLoanV=price-down; ltv=price>0?baseLoanV/price*100:0;
+      var waived=$('vaDisabled').checked||$('vaSurviving').checked, use=$('vaUse').value, feeRate=0;
+      if(!waived){
+        if(use==='first'){feeRate=downPct<5?0.0215:downPct<10?0.0150:0.0125;}
+        else{feeRate=downPct<5?0.0330:downPct<10?0.0150:0.0125;}
+      }
+      var fee=baseLoanV*feeRate, totalLoanV=baseLoanV+fee;
+      pi=monthlyPI(totalLoanV,rate,term);
+      mi=0; loanAmt=totalLoanV; totalInterest=pi*term*12-totalLoanV;
+      note=waived?'<b>Funding fee waived</b> — and VA loans never have monthly mortgage insurance. The lowest-cost payment available to those who qualify.'
+                 :'<b>No monthly mortgage insurance.</b> One-time VA funding fee of '+money(fee)+' ('+(feeRate*100).toFixed(2)+'%) was financed into your loan.';
+    }
+
+    var taxMo=tax/12, insMo=ins/12;
+    var total=pi+mi+taxMo+insMo+hoa;
+
+    $('total').textContent=money(total);
+    var rows=[
+      ['Principal &amp; interest','#6fa8dc',money(pi),''],
+    ];
+    if(TYPE!=='va') rows.push([miLabel,'#b6d2ee',money(mi),'mi']);
+    rows.push(['Property tax','#a7abb0',money(taxMo),'']);
+    rows.push(['Home insurance','#7a94ad',money(insMo),'']);
+    if(hoa>0) rows.push(['HOA','#5c7b8c',money(hoa),'']);
+    var html='';
+    rows.forEach(function(r){
+      html+='<div class="li '+(r[3]||'')+'"><span class="k"><span class="dot" style="background:'+r[1]+'"></span>'+r[0]+'</span><span class="v">'+r[2]+'</span></div>';
+    });
+    $('breakdown').innerHTML=html;
+    $('loanAmt').textContent=money(loanAmt);
+    $('downOut').textContent=downPct.toFixed(1)+'%';
+    $('ltvOut').textContent=ltv.toFixed(1)+'%';
+    $('intOut').textContent=money(totalInterest);
+    $('miNote').innerHTML=note;
+  }
+
+  // listeners
+  ['price','rate','term','tax','ins','hoa','credit','vaUse'].forEach(function(id){$(id).addEventListener('input',calc);});
+  $('vaDisabled').addEventListener('change',calc);$('vaSurviving').addEventListener('change',calc);
+  $('down').addEventListener('input',syncFromDollars);
+  $('downpct').addEventListener('input',syncFromPct);
+  calc();
+</script>
+</body>
+</html>

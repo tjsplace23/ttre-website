@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Get Mortgage-Ready Fast: The Credit Playbook + Simulator — Tim Talks Real Estate</title>
+<meta name="description" content="Your credit score controls whether you're approved AND the rate you pay. See what your score costs you in real dollars, and the insider moves to get mortgage-ready fast." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e2a49; --navy-2:#123356; --slate:#2f4359; --slate-light:#5c6b7c; --steel:#7a8794;
+    --brand:#1c5a9e; --brand-2:#15487e; --brand-light:#6fa8dc; --silver:#a7abb0;
+    --canvas:#eef3f8; --paper:#fff; --green:#2f7a5f; --red:#b54545; --amber:#c98a2e;
+    --line:rgba(14,42,73,0.10);
+    --shadow-card:0 2px 12px rgba(14,42,73,.07),0 1px 3px rgba(14,42,73,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--navy);background:var(--canvas);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15;}
+  a{color:inherit;}
+  .container{max-width:1000px;margin:0 auto;padding:0 22px;}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);}
+
+  header.nav{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto;padding:13px 22px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);}
+  .brand-ic{width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(120deg,var(--brand),var(--silver));border-radius:8px;}
+  .brand-ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;}
+  .brand-tx{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;}
+  .brand-tx span{color:var(--brand);}
+  .nav-back{font-size:13.5px;font-weight:600;color:var(--slate);text-decoration:none;}
+  .nav-back:hover{color:var(--brand);}
+
+  .hd{background:radial-gradient(700px 360px at 80% 0,rgba(111,168,220,.14),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy-2));color:var(--canvas);padding:50px 0 42px;}
+  .hd .eyebrow{color:var(--brand-light);}
+  .hd h1{color:#fff;font-size:clamp(28px,4.2vw,42px);margin:10px 0 12px;}
+  .hd h1 em{color:var(--brand-light);font-style:normal;}
+  .hd p{color:rgba(238,243,248,.82);font-size:16.5px;max-width:660px;}
+
+  .sec{padding:46px 0;}
+  .sec.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .sec h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:8px;}
+  .sec h2 em{color:var(--brand);font-style:normal;}
+  .sec .intro{color:var(--slate-light);font-size:16px;max-width:680px;margin-bottom:24px;}
+  .sec p{margin-bottom:14px;color:var(--slate);}
+  .sec strong{color:var(--navy);}
+
+  /* simulator */
+  .sim{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-card);overflow:hidden;}
+  .sim .simhd{background:linear-gradient(135deg,var(--navy),var(--brand-2));color:#fff;padding:22px 26px;}
+  .sim .simhd h3{font-size:21px;color:#fff;}
+  .sim .simhd p{color:rgba(238,243,248,.8);font-size:13.5px;margin:4px 0 0;}
+  .sim .simbody{padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  @media(max-width:760px){.sim .simbody{grid-template-columns:1fr;}}
+  .fld{margin-bottom:16px;}
+  .fld label{display:block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--slate);margin-bottom:6px;}
+  .fld .val{float:right;color:var(--brand);font-weight:700;}
+  .iw{position:relative;}.iw .pre{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--slate-light);font-weight:600;font-size:14px;}
+  input[type=number]{width:100%;padding:10px 12px 10px 24px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit;color:var(--navy);}
+  input[type=number]:focus{outline:none;border-color:var(--brand);}
+  input[type=range]{width:100%;accent-color:var(--brand);height:6px;margin-top:4px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  .simout{background:linear-gradient(135deg,var(--navy),var(--brand-2));color:#fff;border-radius:14px;padding:24px;position:relative;overflow:hidden;}
+  .simout::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(111,168,220,.2),transparent 70%);}
+  .simout .lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:rgba(238,243,248,.6);position:relative;}
+  .simout .save{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--brand-light);margin:4px 0 2px;position:relative;}
+  .simout .savesub{color:rgba(238,243,248,.82);font-size:13.5px;margin-bottom:16px;position:relative;}
+  .cmp{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .cmp div{background:rgba(255,255,255,.06);border-radius:10px;padding:12px 13px;}
+  .cmp span{display:block;font-size:11px;color:rgba(238,243,248,.6);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+  .cmp strong{font-size:18px;color:#fff;}
+  .cmp .sc{font-size:12px;color:var(--brand-light);font-weight:600;}
+  .lifenote{position:relative;margin-top:14px;font-size:12.5px;color:rgba(238,243,248,.72);background:rgba(0,0,0,.16);border-radius:8px;padding:11px 13px;line-height:1.5;}
+  .lifenote b{color:var(--brand-light);}
+  .util{margin-top:18px;background:var(--canvas);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--slate);}
+  .util b{color:var(--navy);}
+  .util .est{color:var(--brand);font-weight:700;}
+
+  /* do/dont */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:680px){.dd{grid-template-columns:1fr;}}
+  .ddcol{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow-card);}
+  .ddcol.do{border-top:4px solid var(--green);}
+  .ddcol.dont{border-top:4px solid var(--red);}
+  .ddcol h3{font-size:18px;margin-bottom:12px;}
+  .ddcol ul{list-style:none;}
+  .ddcol li{position:relative;padding-left:26px;margin-bottom:11px;font-size:14px;color:var(--slate);}
+  .ddcol.do li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800;}
+  .ddcol.dont li::before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:800;}
+  .ddcol li b{color:var(--navy);}
+
+  .factors{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px;}
+  @media(max-width:680px){.factors{grid-template-columns:1fr 1fr;}}
+  .fac{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow-card);}
+  .fac .pct{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--brand);}
+  .fac .nm{font-size:12.5px;color:var(--slate);font-weight:600;margin-top:4px;}
+  .fac .ds{font-size:11.5px;color:var(--steel);margin-top:3px;}
+
+  .insider{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:22px 26px;box-shadow:var(--shadow-card);}
+  .insider h3{font-size:18px;margin-bottom:8px;}
+  .insider p{font-size:14.5px;}
+  .insider .k{font-weight:700;color:var(--brand);}
+
+  .cta{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:16px;padding:32px;text-align:center;}
+  .cta h3{color:#fff;font-size:23px;margin-bottom:8px;}.cta p{color:rgba(255,255,255,.9);margin-bottom:16px;font-size:15px;}
+  .cta a{display:inline-block;background:#fff;color:var(--brand-2);font-weight:700;padding:12px 24px;border-radius:10px;text-decoration:none;}
+  footer{background:var(--navy);color:rgba(238,243,248,.6);padding:30px 0;text-align:center;font-size:12.5px;}
+  footer a{color:var(--brand-light);text-decoration:none;}
+  .disc{font-size:11.5px;color:var(--steel);line-height:1.5;margin-top:22px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/">
+      <span class="brand-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span>
+      <span class="brand-tx">Tim Talks <span>Real Estate</span></span>
+    </a>
+    <a class="nav-back" href="/tools">← All Tools</a>
+  </div>
+</header>
+
+<section class="hd">
+  <div class="container">
+    <span class="eyebrow">Credit · Get Mortgage-Ready Fast</span>
+    <h1>Your credit score is the most <em>expensive number</em> in your life.</h1>
+    <p>It decides whether you're approved — and the rate you pay for the next 30 years. The gap between "fair" and "good" credit can be hundreds of dollars a month. Here's how to see what it's costing you, and how to fix it fast.</p>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section class="sec">
+  <div class="container">
+    <h2>The Credit Simulator: <em>see what your score costs you</em></h2>
+    <p class="intro">Same house, same down payment — just a different credit score. Watch the monthly payment move. (Estimates based on typical credit-tier pricing; your real numbers depend on lender, program, and the day's rates.)</p>
+
+    <div class="sim">
+      <div class="simhd">
+        <h3>What's your score costing you per month?</h3>
+        <p>Drag your current score and a target score to see the difference in real dollars.</p>
+      </div>
+      <div class="simbody">
+        <div>
+          <div class="fld"><label>Home price</label><div class="iw"><span class="pre">$</span><input id="price" type="number" value="400000"></div></div>
+          <div class="row2">
+            <div class="fld"><label>Down payment <span class="val" id="dpv">10%</span></label><input id="dpct" type="range" min="3" max="30" step="1" value="10"></div>
+            <div class="fld"><label>Top-tier rate <span class="val" id="rv">6.5%</span></label><input id="rate" type="range" min="40" max="100" step="1" value="65"></div>
+          </div>
+          <div class="fld"><label>Your current score <span class="val" id="s1v">660</span></label><input id="score1" type="range" min="580" max="800" step="5" value="660"></div>
+          <div class="fld"><label>Your target score <span class="val" id="s2v">740</span></label><input id="score2" type="range" min="580" max="800" step="5" value="740"></div>
+          <div class="util" id="util">
+            <b>Utilization helper:</b> enter your card balances &amp; limits.
+            <div class="row2" style="margin-top:8px;">
+              <div class="iw"><span class="pre">$</span><input id="bal" type="number" value="6000" style="padding-left:24px;"></div>
+              <div class="iw"><span class="pre">$</span><input id="lim" type="number" value="15000" style="padding-left:24px;"></div>
+            </div>
+            <div style="margin-top:8px;" id="utilOut"></div>
+          </div>
+        </div>
+        <div class="simout">
+          <div class="lab">Estimated monthly savings</div>
+          <div class="save" id="save">$0</div>
+          <div class="savesub" id="savesub">by raising your score</div>
+          <div class="cmp">
+            <div><span>Current (<span class="sc" id="sc1">660</span>)</span><strong id="pay1">$0</strong></div>
+            <div><span>Target (<span class="sc" id="sc2">740</span>)</span><strong id="pay2">$0</strong></div>
+          </div>
+          <div class="lifenote" id="lifenote"></div>
+        </div>
+      </div>
+    </div>
+    <p class="disc">Estimates for education only — not credit, financial, or mortgage advice, and not a credit-repair service. Credit scoring models are proprietary; rate and PMI pricing by score band are approximate and vary by lender and loan program. Point-change estimates are directional, not guarantees.</p>
+  </div>
+</section>
+
+<!-- KNOW YOUR REAL SCORE -->
+<section class="sec">
+  <div class="container">
+    <h2>First, know your <em>real</em> mortgage score</h2>
+    <p class="intro">The score in your free app usually isn't the one a mortgage lender sees — and the gap can cost you a whole tier.</p>
+
+    <div class="insider" style="margin-bottom:18px;">
+      <h3>App score vs. mortgage score</h3>
+      <p>Credit Karma and most free apps show a <span class="k">VantageScore</span>. Mortgage lenders pull older, specific <span class="k">FICO versions</span> from all three bureaus — <strong>FICO 2 (Experian), FICO 4 (TransUnion), FICO 5 (Equifax)</strong> — and those are often <strong>20–60 points lower</strong>. They use the <strong>middle</strong> of your three scores; for a couple, the <strong>lower</strong> partner's middle. Knowing these before you shop is the difference between confidence and a nasty surprise at application.</p>
+    </div>
+
+    <div class="insider" style="margin-bottom:18px;">
+      <h3>What's changing in 2026 (so you're current)</h3>
+      <p>As of <strong>April 2026</strong>, Fannie &amp; Freddie began accepting <strong>VantageScore 4.0</strong>, with <strong>FICO 10T</strong> phasing in later this year. But <strong>Classic FICO 2/4/5 is still what most lenders use right now</strong>, and a tri-merge from all three bureaus is still required — so the mortgage FICOs above are the numbers that matter today.</p>
+    </div>
+
+    <div class="cta" style="text-align:left;">
+      <h3>Pull your real mortgage scores</h3>
+      <p>The one consumer source for the actual mortgage-version FICOs (2 / 4 / 5) across all three bureaus is myFICO. Grab yours — especially before a coaching call — so you're working from the numbers a lender actually sees.</p>
+      <!-- SWAP href for your myFICO affiliate link once your application is approved -->
+      <a href="https://www.myfico.com/" target="_blank" rel="noopener nofollow sponsored">Get your mortgage FICO scores at myFICO →</a>
+      <p style="font-size:11.5px;color:rgba(238,243,248,.78);margin:12px 0 0;">Affiliate disclosure: this is a referral link and I may earn a small commission if you subscribe — at no extra cost to you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TIERS -->
+<section class="sec alt">
+  <div class="container">
+    <h2>The secret: <em>credit works in tiers, not points</em></h2>
+    <p class="intro">Lenders don't price every single point — they price <strong>bands</strong>. That means a borrower at 718 and a borrower at 700 often pay the same… but jump from 718 to 720 and your pricing can improve overnight. A few points across the right line can be worth thousands.</p>
+    <div class="insider">
+      <h3>Why this matters for getting ready fast</h3>
+      <p>If you're sitting <span class="k">just below a tier line</span> — 619, 639, 659, 679, 699, 719, 739 — you don't need a huge overhaul. You might need <strong>5–10 points</strong> in the right place. That's the difference between "I need a year" and "I need a few weeks," and it's exactly where the fast moves below pay off.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GET READY FAST -->
+<section class="sec">
+  <div class="container">
+    <h2>Get mortgage-ready <em>fast</em>: the do's and don'ts</h2>
+    <p class="intro">The fastest score gains before a mortgage almost always come from one lever — <strong>utilization</strong> — plus not shooting yourself in the foot. Here's the playbook.</p>
+    <div class="dd">
+      <div class="ddcol do">
+        <h3>✓ Do this</h3>
+        <ul>
+          <li><b>Pay cards down before the statement closes.</b> Utilization is ~30% of your score and updates fast — getting under 30%, ideally under 10%, can move the needle in weeks, not years.</li>
+          <li><b>Pay every bill on time, every time.</b> Payment history is the biggest factor (35%). One recent late can cost serious points.</li>
+          <li><b>Keep old cards open.</b> Length of history and total available credit both help you.</li>
+          <li><b>Pull all three bureaus and dispute errors.</b> Mistakes are common and fixing one can lift you a tier.</li>
+          <li><b>Ask your lender about a rapid rescore.</b> When you're a few points below a tier, verified paydowns can be pushed to the bureaus in days instead of a full cycle.</li>
+        </ul>
+      </div>
+      <div class="ddcol dont">
+        <h3>✕ Don't do this (before you apply)</h3>
+        <ul>
+          <li><b>Don't open new credit.</b> A new card or car loan adds a hard pull and lowers your average age — right when you need stability.</li>
+          <li><b>Don't close old cards.</b> It shrinks your available credit and can spike utilization overnight.</li>
+          <li><b>Don't blindly pay off old collections.</b> Sometimes it re-dates the account and dings you temporarily — ask first, and look at pay-for-delete.</li>
+          <li><b>Don't max a card "just this once."</b> A single high statement balance can drop you a tier the month you apply.</li>
+          <li><b>Don't co-sign for anyone.</b> That debt becomes yours in the eyes of underwriting.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 FACTORS -->
+<section class="sec alt">
+  <div class="container">
+    <h2>What actually <em>moves</em> your score</h2>
+    <p class="intro">Five things, weighted roughly like this. Spend your energy where the points are.</p>
+    <div class="factors">
+      <div class="fac"><div class="pct">35%</div><div class="nm">Payment history</div><div class="ds">on-time, every time</div></div>
+      <div class="fac"><div class="pct">30%</div><div class="nm">Amounts owed</div><div class="ds">utilization — fastest lever</div></div>
+      <div class="fac"><div class="pct">15%</div><div class="nm">Length of history</div><div class="ds">keep old accounts</div></div>
+      <div class="fac"><div class="pct">10%</div><div class="nm">Credit mix</div><div class="ds">cards + installment</div></div>
+      <div class="fac"><div class="pct">10%</div><div class="nm">New credit</div><div class="ds">go easy on inquiries</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHING OFFER -->
+<section class="sec">
+  <div class="container">
+    <h2>Work with me: a <em>Credit Strategy Session</em></h2>
+    <p class="intro">Want a 20-year mortgage insider to look at your actual report and map your fastest, safest path to "approved"? That's what this is.</p>
+    <div class="insider">
+      <h3>Credit Strategy Session — $250 · 30 minutes</h3>
+      <p>We go through your report together, I show you exactly which levers move <em>your</em> mortgage score the fastest, and you leave with a personalized action plan you run yourself. No fluff, no upsell.</p>
+      <p style="margin-bottom:0;"><strong>Before our call:</strong> pull your real mortgage scores at <a href="https://www.myfico.com/" target="_blank" rel="noopener nofollow sponsored" style="color:var(--brand);font-weight:600;">myFICO</a> so we start from the numbers a lender actually sees.</p>
+    </div>
+    <div style="text-align:center;margin-top:20px;">
+      <a href="/#work" style="display:inline-block;background:var(--brand);color:#fff;font-weight:700;padding:13px 26px;border-radius:10px;text-decoration:none;">Book a Credit Strategy Session →</a>
+    </div>
+    <p class="disc" style="text-align:center;">Education and coaching only — <strong>not credit repair</strong>, not a credit-repair organization, and not a guarantee of any score increase or result. You execute your own plan. Not credit, financial, or legal advice.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec">
+  <div class="container">
+    <div class="cta">
+      <h3>Not sure what's dragging your score down?</h3>
+      <p>Send me your situation and I'll help you build the fastest, safest path to "approved." Start with the free Stuck Homeowner's Playbook.</p>
+      <a href="/#playbook">Get the Free Playbook →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Tim Talks Real Estate · Timothy George · <a href="/">timtalksrealestate.com</a> · <a href="https://www.youtube.com/@TimTalksRealEstate" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</footer>
+
+<script>
+  function $(id){return document.getElementById(id);}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function monthlyPI(p,ar,ty){var r=ar/100/12,n=ty*12;if(r===0)return p/n;return p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}
+  // approximate rate premium over 760+ tier, by score band (illustrative, LLPA-style)
+  function premium(s){
+    if(s>=760)return 0; if(s>=740)return 0.125; if(s>=720)return 0.25; if(s>=700)return 0.40;
+    if(s>=680)return 0.55; if(s>=660)return 0.80; if(s>=640)return 1.10; if(s>=620)return 1.45; return 1.85;
+  }
+  function pmiMult(s){
+    if(s>=760)return 0.95; if(s>=720)return 1.05; if(s>=680)return 1.15; if(s>=640)return 1.30; if(s>=620)return 1.55; return 1.85;
+  }
+  function payAt(score, price, dpct, baseRate){
+    var loan=price*(1-dpct/100), ltv=100-dpct;
+    var rate=baseRate+premium(score);
+    var pi=monthlyPI(loan,rate,30);
+    var pmi=0;
+    if(ltv>80){ var br; if(ltv>95)br=0.012;else if(ltv>90)br=0.0090;else if(ltv>85)br=0.0065;else br=0.0045; pmi=loan*br*pmiMult(score)/12; }
+    return {pay:pi+pmi, rate:rate, pmi:pmi};
+  }
+
+  function render(){
+    var price=+$('price').value||0, dpct=+$('dpct').value||0, baseRate=(+$('rate').value||65)/10;
+    var s1=+$('score1').value||660, s2=+$('score2').value||740;
+    $('dpv').textContent=dpct+'%'; $('rv').textContent=baseRate.toFixed(1)+'%';
+    $('s1v').textContent=s1; $('s2v').textContent=s2; $('sc1').textContent=s1; $('sc2').textContent=s2;
+    var a=payAt(s1,price,dpct,baseRate), b=payAt(s2,price,dpct,baseRate);
+    var saveMo=Math.max(0,a.pay-b.pay);
+    $('pay1').textContent=money(a.pay); $('pay2').textContent=money(b.pay);
+    $('save').textContent=money(saveMo)+'/mo';
+    $('savesub').textContent = s2>s1 ? ('going from '+s1+' to '+s2) : 'set a higher target score';
+    $('lifenote').innerHTML='At your target score, the estimated rate drops to <b>'+b.rate.toFixed(2)+'%</b> (from '+a.rate.toFixed(2)+'%) and PMI eases too. Over 30 years that\'s roughly <b>'+money(saveMo*360)+'</b> — for points you may be able to add in <b>weeks</b>.';
+    // utilization helper
+    var bal=+$('bal').value||0, lim=+$('lim').value||0, u=lim>0?bal/lim*100:0;
+    var tip='';
+    if(lim>0){
+      var target10=lim*0.10, paydown=Math.max(0,bal-target10);
+      tip='<b>Current utilization: <span class="est">'+u.toFixed(0)+'%</span></b>. ';
+      if(u>10){ tip+='Paying down about <span class="est">'+money(paydown)+'</span> would get you under 10% — often an estimated <span class="est">'+(u>50?'20–60+':u>30?'15–40':'5–20')+' point</span> lift, depending on your file.'; }
+      else { tip+='You\'re already in great shape on utilization. Nice.'; }
+    }
+    $('utilOut').innerHTML=tip;
+  }
+  ['price','dpct','rate','score1','score2','bal','lim'].forEach(function(id){$(id).addEventListener('input',render);});
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tim Talks Real Estate — Brand Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── Brand Palette ── */
+    --navy:        #0e1a2b;
+    --navy-2:      #122237;
+    --slate:       #2c3e54;
+    --slate-light: #4a5e78;
+    --steel:       #6b7d94;
+    --mist:        #e8edf3;
+    --cream:       #f5f3ef;
+    --paper:       #ffffff;
+    --accent:      #d49a3a;
+    --accent-2:    #b27d23;
+    --green:       #2f7a5f;
+    --green-light: #e6f2ec;
+    --red:         #b54545;
+
+    /* ── Guide Layout ── */
+    --guide-max: 1100px;
+    --section-gap: 100px;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(14,26,43,0.08), 0 1px 4px rgba(14,26,43,0.04);
+    --shadow-lift: 0 12px 40px -8px rgba(14,26,43,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3,h4 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.15; letter-spacing: -0.01em; }
+
+  .guide-wrap { max-width: var(--guide-max); margin: 0 auto; padding: 0 28px 120px; }
+
+  /* ── Cover ── */
+  .cover {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--slate) 100%);
+    color: var(--cream);
+    padding: 90px 0 80px;
+    margin-bottom: var(--section-gap);
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,154,58,0.18), transparent 70%);
+  }
+  .cover-inner {
+    position: relative;
+    max-width: var(--guide-max);
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cover-logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .cover-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--slate), var(--navy));
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: grid; place-items: center;
+  }
+  .cover-icon svg { width: 32px; height: 32px; stroke: var(--cream); }
+  .cover-name { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; }
+  .cover-name span { color: var(--accent); }
+  .cover-right { text-align: right; }
+  .cover-doc-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .cover-doc-title { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--cream); }
+  .cover-doc-sub { font-size: 14px; color: rgba(245,243,239,0.55); margin-top: 6px; }
+  @media (max-width: 660px) { .cover-right { text-align: left; } .cover-doc-title { font-size: 28px; } }
+
+  /* ── Section scaffolding ── */
+  .section { margin-bottom: var(--section-gap); }
+  .section-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(24px, 3vw, 34px); color: var(--navy); margin-bottom: 8px; }
+  .section-sub { color: var(--slate-light); font-size: 15px; margin-bottom: 40px; max-width: 640px; }
+
+  .divider { height: 1px; background: rgba(14,26,43,0.08); margin-bottom: var(--section-gap); }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--paper);
+    border: 1px solid rgba(14,26,43,0.07);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .card-dark {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  /* ── Grid helpers ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  @media (max-width: 840px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  /* ── Color Swatches ── */
+  .swatch-group { margin-bottom: 24px; }
+  .swatch-group-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); margin-bottom: 12px; }
+  .swatch-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .swatch {
+    flex: 1 1 100px;
+    min-width: 100px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(14,26,43,0.08);
+    box-shadow: var(--shadow);
+  }
+  .swatch-color { height: 72px; }
+  .swatch-info { background: var(--paper); padding: 10px 12px; }
+  .swatch-name { font-size: 12px; font-weight: 700; color: var(--navy); }
+  .swatch-hex { font-size: 11px; color: var(--slate-light); font-family: 'SF Mono', 'Fira Code', monospace; margin-top: 2px; }
+  .swatch-role { font-size: 10px; color: var(--steel); margin-top: 3px; line-height: 1.4; }
+
+  /* ── Typography specimens ── */
+  .type-spec {
+    border-bottom: 1px solid rgba(14,26,43,0.07);
+    padding: 24px 0;
+  }
+  .type-spec:last-child { border-bottom: none; }
+  .type-spec-meta { display: flex; gap: 24px; margin-bottom: 10px; flex-wrap: wrap; }
+  .type-spec-meta span { font-size: 11px; font-weight: 600; color: var(--steel); text-transform: uppercase; letter-spacing: 0.07em; }
+  .type-spec-meta span strong { color: var(--accent); font-weight: 700; }
+
+  /* ── Logo section ── */
+  .logo-showcase {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  @media (max-width: 600px) { .logo-showcase { grid-template-columns: 1fr; } }
+  .logo-tile {
+    border-radius: 14px;
+    padding: 40px 32px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; min-height: 180px;
+    border: 1px solid rgba(14,26,43,0.07);
+  }
+  .logo-tile-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--steel); align-self: flex-start;
+  }
+  .logo-tile.lt-light { background: var(--paper); }
+  .logo-tile.lt-dark  { background: linear-gradient(135deg, var(--navy), var(--slate)); }
+  .logo-tile.lt-cream { background: var(--cream); }
+  .logo-tile.lt-accent { background: var(--accent); }
+
+  .logo-lockup { display: flex; align-items: center; gap: 12px; }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--slate), var(--navy));
+    border-radius: 10px;
+    display: grid; place-items: center;
+  }
+  .logo-icon svg { width: 24px; height: 24px; stroke: var(--cream); }
+  .logo-icon.inverted {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .logo-wordmark { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--navy); }
+  .logo-wordmark span { color: var(--accent); }
+  .logo-wordmark.on-dark { color: var(--cream); }
+
+  /* ── Voice section ── */
+  .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .voice-grid { grid-template-columns: 1fr; } }
+  .voice-card {
+    border-radius: 12px;
+    padding: 22px 24px;
+    border: 1px solid rgba(14,26,43,0.07);
+  }
+  .voice-card.yes { background: var(--green-light); border-color: rgba(47,122,95,0.2); }
+  .voice-card.no  { background: #fef0f0; border-color: rgba(181,69,69,0.2); }
+  .voice-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .voice-badge {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
+  }
+  .voice-badge.yes { background: var(--green); color: white; }
+  .voice-badge.no  { background: var(--red); color: white; }
+  .voice-card-head span { font-size: 13px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.05em; }
+  .voice-item { font-size: 14px; color: var(--slate); padding: 6px 0; border-bottom: 1px solid rgba(14,26,43,0.06); line-height: 1.5; }
+  .voice-item:last-child { border-bottom: none; }
+
+  /* ── Messaging ── */
+  .message-box {
+    border-radius: 12px;
+    border: 1px solid rgba(14,26,43,0.07);
+    background: var(--paper);
+    padding: 20px 24px;
+  }
+  .message-box .label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .message-box .text  { font-size: 15px; color: var(--navy); line-height: 1.55; }
+  .message-box .text em { font-style: normal; color: var(--accent); font-weight: 600; }
+
+  /* ── Pillar cards ── */
+  .pillar-card {
+    background: var(--paper);
+    border: 1px solid rgba(14,26,43,0.07);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .pillar-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: grid; place-items: center;
+    margin-bottom: 14px;
+  }
+  .pillar-icon svg { width: 22px; height: 22px; }
+  .pillar-card h4 { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+  .pillar-card p { font-size: 13.5px; color: var(--slate-light); line-height: 1.55; }
+
+  /* ── UI Components ── */
+  .component-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(14,26,43,0.07); }
+  .component-row:last-child { border-bottom: none; }
+  .component-label { font-size: 12px; font-weight: 600; color: var(--steel); min-width: 120px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* Replicate TTRE button styles exactly */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary  { background: var(--accent); color: var(--navy); }
+  .btn-dark     { background: var(--navy);   color: var(--cream); }
+  .btn-outline  { background: transparent; color: var(--navy); border: 1px solid rgba(14,26,43,0.18); }
+  .btn-ghost    { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .btn-sm { padding: 8px 16px; font-size: 13px; }
+
+  .badge {
+    display: inline-block;
+    padding: 5px 11px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .badge-gold   { background: var(--accent);      color: var(--navy); }
+  .badge-green  { background: var(--green);        color: white; }
+  .badge-red    { background: var(--red);          color: white; }
+  .badge-navy   { background: var(--navy);         color: var(--cream); }
+  .badge-mist   { background: var(--mist);         color: var(--slate); }
+
+  .eyebrow-demo {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+  }
+
+  .pill-demo {
+    display: inline-block;
+    padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .pill-active { background: var(--navy); color: var(--cream); }
+  .pill-default { background: var(--paper); color: var(--slate); border: 1px solid rgba(14,26,43,0.12); }
+
+  /* ── Input ── */
+  .input-demo {
+    padding: 12px 14px;
+    border: 1px solid rgba(14,26,43,0.14); border-radius: 8px;
+    font-size: 15px; font-family: 'Inter', sans-serif; color: var(--navy);
+    background: var(--paper); width: 240px;
+    outline: none;
+  }
+  .input-demo:focus { border-color: var(--accent); }
+
+  /* ── Spacing reference ── */
+  .spacing-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+  .spacing-block { background: var(--accent); border-radius: 4px; opacity: 0.8; }
+  .spacing-info { font-size: 11px; color: var(--slate-light); margin-top: 4px; text-align: center; font-family: 'SF Mono','Fira Code',monospace; }
+
+  /* ── Stat tile (replicated) ── */
+  .stat-tile-demo {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+    border-radius: 14px; color: var(--cream);
+    padding: 22px 24px; min-height: 120px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .stat-tile-demo::after {
+    content: ''; position: absolute; top: -24px; right: -24px;
+    width: 110px; height: 110px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,154,58,0.18), transparent 70%);
+  }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(245,243,239,0.6); }
+  .stat-value { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; margin: 6px 0 0; }
+  .stat-change { font-size: 12px; font-weight: 600; }
+  .stat-change.up   { color: #7fd9a8; }
+  .stat-change.down { color: #ff9a85; }
+
+  /* ── Chart card mini ── */
+  .chart-card-demo {
+    background: var(--paper); border: 1px solid rgba(14,26,43,0.08);
+    border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow);
+  }
+  .chart-bar-row { display: flex; gap: 6px; align-items: flex-end; height: 60px; margin-top: 14px; }
+  .chart-bar { flex: 1; background: rgba(212,154,58,0.3); border-radius: 4px 4px 0 0; transition: background 0.2s; }
+  .chart-bar:hover { background: var(--accent); }
+
+  /* ── Page nav ── */
+  .page-nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(245,243,239,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(14,26,43,0.08);
+    z-index: 200;
+    padding: 12px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 100%;
+  }
+  .page-nav-brand { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .page-nav-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--slate), var(--navy)); border-radius: 7px; display: grid; place-items: center; }
+  .page-nav-icon svg { width: 17px; height: 17px; stroke: var(--cream); }
+  .page-nav-icon span { color: var(--accent); }
+  .page-nav-links { display: flex; gap: 24px; }
+  .page-nav-links a { font-size: 13px; font-weight: 500; color: var(--slate); text-decoration: none; transition: color 0.2s; }
+  .page-nav-links a:hover { color: var(--navy); }
+  .page-nav-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(212,154,58,0.1); padding: 5px 12px; border-radius: 999px; }
+  @media (max-width: 720px) { .page-nav-links { display: none; } }
+
+  body { padding-top: 64px; }
+
+  /* ── TOC sidebar marker ── */
+  .section[id]::before { content: ''; display: block; height: 80px; margin-top: -80px; visibility: hidden; pointer-events: none; }
+
+  /* ── Footer ── */
+  .guide-footer { background: var(--navy); color: rgba(245,243,239,0.5); padding: 40px 28px; text-align: center; font-size: 13px; margin-top: 80px; }
+  .guide-footer strong { color: rgba(245,243,239,0.8); }
+</style>
+</head>
+<body>
+
+<!-- ── Page Nav ── -->
+<nav class="page-nav">
+  <a href="#" class="page-nav-brand">
+    <div class="page-nav-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 4l9 8"/></svg>
+    </div>
+    Tim Talks <span style="color:var(--accent); margin-left:4px;">Real Estate</span>
+  </a>
+  <div class="page-nav-links">
+    <a href="#identity">Identity</a>
+    <a href="#colors">Colors</a>
+    <a href="#typography">Typography</a>
+    <a href="#voice">Voice</a>
+    <a href="#components">Components</a>
+    <a href="#pillars">Pillars</a>
+  </div>
+  <span class="page-nav-tag">Brand Guide</span>
+</nav>
+
+<!-- ── Cover ── -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-logo">
+      <div class="cover-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 4l9 8"/></svg>
+      </div>
+      <div>
+        <div class="cover-name">Tim Talks <span>Real Estate</span></div>
+        <div style="font-size:12px; color:rgba(245,243,239,0.5); margin-top:3px;">Learn the Deal Before You Make the Deal</div>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="cover-doc-label">Brand Guidelines</div>
+      <div class="cover-doc-title">Brand Guide</div>
+      <div class="cover-doc-sub">v1.0 · 2026 · For internal use &amp; partners</div>
+    </div>
+  </div>
+</div>
+
+<div class="guide-wrap">
+
+  <!-- ═══════════════════════════════════════════════
+       1. IDENTITY
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="identity">
+    <span class="section-label">01 — Identity</span>
+    <h2 class="section-title">Who We Are</h2>
+    <p class="section-sub">The foundation of the brand — what TTRE stands for, what we say, and how we introduce ourselves.</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:36px;">
+      <div class="message-box">
+        <div class="label">Brand Name</div>
+        <div class="text" style="font-family:'Playfair Display',serif; font-size:18px; font-weight:700;">Tim Talks <em>Real Estate</em></div>
+        <div style="font-size:12px; color:var(--steel); margin-top:6px;">Abbreviation: <strong>TTRE</strong></div>
+      </div>
+      <div class="message-box">
+        <div class="label">Tagline</div>
+        <div class="text">"Learn the deal <em>before you make the deal.</em>"</div>
+      </div>
+      <div class="message-box">
+        <div class="label">Channel</div>
+        <div class="text">Real estate education on YouTube — deal breakdowns, market data, and mortgage math in plain English.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:14px;">Mission Statement</div>
+      <p style="font-size:18px; color:var(--navy); font-family:'Playfair Display',serif; line-height:1.5;">
+        To give everyday buyers, sellers, and investors the real estate knowledge they need — without the agent pitch, the upsell, or the fine print.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="message-box">
+        <div class="label">What Tim Is</div>
+        <div class="text">A real estate educator and YouTuber who breaks down actual listings, mortgage math, and market trends in plain English.</div>
+      </div>
+      <div class="message-box">
+        <div class="label">What Tim Is Not</div>
+        <div class="text">Not a licensed agent, broker, lender, or financial advisor. No commissions. No upsells. No hidden agenda.</div>
+      </div>
+      <div class="message-box">
+        <div class="label">Core Promise</div>
+        <div class="text">You'll walk away from every video knowing more than you did — and more than most people do before they sign.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       2. LOGO
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="logo">
+    <span class="section-label">02 — Logo</span>
+    <h2 class="section-title">Logo &amp; Mark</h2>
+    <p class="section-sub">The TTRE logo consists of a roofline icon paired with the wordmark. Always use the approved lockups below.</p>
+
+    <div class="logo-showcase" style="margin-bottom:28px;">
+      <!-- Light bg -->
+      <div class="logo-tile lt-light">
+        <div class="logo-tile-label">Primary · Light Background</div>
+        <div class="logo-lockup">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 4l9 8"/></svg>
+          </div>
+          <div class="logo-wordmark">Tim Talks <span>Real Estate</span></div>
+        </div>
+      </div>
+      <!-- Dark bg -->
+      <div class="logo-tile lt-dark">
+        <div class="logo-tile-label" style="color:rgba(245,243,239,0.4);">Primary · Dark Background</div>
+        <div class="logo-lockup">
+          <div class="logo-icon inverted">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="var(--cream)"><path d="M3 12L12 4l9 8"/></svg>
+          </div>
+          <div class="logo-wordmark on-dark">Tim Talks <span>Real Estate</span></div>
+        </div>
+      </div>
+      <!-- Cream bg -->
+      <div class="logo-tile lt-cream">
+        <div class="logo-tile-label">Secondary · Cream Background</div>
+        <div class="logo-lockup">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 4l9 8"/></svg>
+          </div>
+          <div class="logo-wordmark">Tim Talks <span>Real Estate</span></div>
+        </div>
+      </div>
+      <!-- Accent bg (do not use) -->
+      <div class="logo-tile lt-accent" style="opacity:0.6; position:relative;">
+        <div style="position:absolute; top:12px; right:12px; background:var(--red); color:white; font-size:10px; font-weight:700; padding:3px 8px; border-radius:4px; letter-spacing:0.06em;">DO NOT USE</div>
+        <div class="logo-tile-label" style="color:rgba(14,26,43,0.5);">Avoid · Gold Background</div>
+        <div class="logo-lockup" style="opacity:0.4;">
+          <div class="logo-icon" style="background:rgba(14,26,43,0.15);">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="var(--navy)"><path d="M3 12L12 4l9 8"/></svg>
+          </div>
+          <div class="logo-wordmark">Tim Talks <span style="color:var(--navy);">Real Estate</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:16px;">Logo Rules</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div style="font-size:14px; color:var(--slate); padding:10px 14px; background:var(--green-light); border-radius:8px; border-left:3px solid var(--green);">
+          ✓ Always pair the icon with the full wordmark in external use
+        </div>
+        <div style="font-size:14px; color:var(--slate); padding:10px 14px; background:var(--green-light); border-radius:8px; border-left:3px solid var(--green);">
+          ✓ Keep "Real Estate" in <strong style="color:var(--accent);">#d49a3a</strong> gold at all times
+        </div>
+        <div style="font-size:14px; color:var(--slate); padding:10px 14px; background:#fef0f0; border-radius:8px; border-left:3px solid var(--red);">
+          ✗ Do not stretch, rotate, or change the icon's proportions
+        </div>
+        <div style="font-size:14px; color:var(--slate); padding:10px 14px; background:#fef0f0; border-radius:8px; border-left:3px solid var(--red);">
+          ✗ Do not place the logo on the gold/accent background
+        </div>
+        <div style="font-size:14px; color:var(--slate); padding:10px 14px; background:#fef0f0; border-radius:8px; border-left:3px solid var(--red);">
+          ✗ Do not alter the font — always use Playfair Display
+        </div>
+        <div style="font-size:14px; color:var(--slate); padding:10px 14px; background:var(--green-light); border-radius:8px; border-left:3px solid var(--green);">
+          ✓ Minimum clear space: equal to the icon height on all sides
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       3. COLORS
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="colors">
+    <span class="section-label">03 — Colors</span>
+    <h2 class="section-title">Color Palette</h2>
+    <p class="section-sub">A deep navy foundation with a warm gold accent. Restrained, credible, and unmistakably TTRE.</p>
+
+    <!-- Primary -->
+    <div class="swatch-group">
+      <div class="swatch-group-title">Primary — Core Brand</div>
+      <div class="swatch-row">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#0e1a2b;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Navy</div>
+            <div class="swatch-hex">#0e1a2b</div>
+            <div class="swatch-role">Primary background, headlines, CTA</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#122237;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Navy 2</div>
+            <div class="swatch-hex">#122237</div>
+            <div class="swatch-role">Hero gradient, dark sections</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#d49a3a;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Gold</div>
+            <div class="swatch-hex">#d49a3a</div>
+            <div class="swatch-role">Accent, CTA hover, eyebrows, logo</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#b27d23;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Gold Dark</div>
+            <div class="swatch-hex">#b27d23</div>
+            <div class="swatch-role">Hover state of gold accent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neutrals -->
+    <div class="swatch-group">
+      <div class="swatch-group-title">Neutrals — Backgrounds &amp; Text</div>
+      <div class="swatch-row">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#2c3e54;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Slate</div>
+            <div class="swatch-hex">#2c3e54</div>
+            <div class="swatch-role">Nav links, body text on dark</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#4a5e78;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Slate Light</div>
+            <div class="swatch-hex">#4a5e78</div>
+            <div class="swatch-role">Subtitles, descriptions</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#6b7d94; border:none;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Steel</div>
+            <div class="swatch-hex">#6b7d94</div>
+            <div class="swatch-role">Meta text, placeholders</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#e8edf3;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Mist</div>
+            <div class="swatch-hex">#e8edf3</div>
+            <div class="swatch-role">Inactive tabs, subtle bg</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#f5f3ef;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Cream</div>
+            <div class="swatch-hex">#f5f3ef</div>
+            <div class="swatch-role">Section backgrounds, on dark text</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#ffffff; border-bottom:1px solid #eee;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Paper</div>
+            <div class="swatch-hex">#ffffff</div>
+            <div class="swatch-role">Cards, inputs, components</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="swatch-group">
+      <div class="swatch-group-title">Status Colors — Data &amp; Feedback</div>
+      <div class="swatch-row" style="max-width:600px;">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#2f7a5f;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Green</div>
+            <div class="swatch-hex">#2f7a5f</div>
+            <div class="swatch-role">Positive, "hidden gem", success</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#e6f2ec;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Green Light</div>
+            <div class="swatch-hex">#e6f2ec</div>
+            <div class="swatch-role">Success backgrounds, tint</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#b54545;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Red</div>
+            <div class="swatch-hex">#b54545</div>
+            <div class="swatch-role">Warning, "overpriced", errors</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usage rules -->
+    <div class="card">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:16px;">Color Usage Rules</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.06em;">Backgrounds</div>
+          <div style="font-size:13.5px; color:var(--slate); line-height:1.6;">Use Navy for hero and dark sections. Cream for secondary sections. Paper for cards and inputs. Never mix two dark backgrounds.</div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.06em;">Accent (Gold)</div>
+          <div style="font-size:13.5px; color:var(--slate); line-height:1.6;">Reserve gold for the single most important element on-screen — the primary CTA, logo text, eyebrow labels, key numbers, and chart lines only.</div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.06em;">Contrast</div>
+          <div style="font-size:13.5px; color:var(--slate); line-height:1.6;">Cream text on Navy passes WCAG AA. Paper on Navy passes AA. Gold on Navy passes AA for large text. Never use Gold text on Cream — insufficient contrast.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       4. TYPOGRAPHY
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="typography">
+    <span class="section-label">04 — Typography</span>
+    <h2 class="section-title">Typography System</h2>
+    <p class="section-sub">Two typefaces. Playfair Display brings editorial authority to headlines; Inter carries the data and body copy with clarity.</p>
+
+    <div class="grid-2" style="margin-bottom:28px;">
+      <div class="card">
+        <div class="swatch-group-title" style="margin-bottom:6px;">Display / Headlines</div>
+        <div style="font-family:'Playfair Display',serif; font-size:42px; font-weight:700; color:var(--navy); line-height:1.1; margin:16px 0;">Playfair Display</div>
+        <div style="font-size:13px; color:var(--slate-light); margin-bottom:12px;">Serif · Weights: 600, 700 · Google Fonts</div>
+        <div style="font-family:'Playfair Display',serif; color:var(--navy); line-height:1.2;">
+          <span style="font-size:22px; display:block; margin-bottom:4px; font-weight:600;">Section heading — 600</span>
+          <span style="font-size:22px; display:block; font-weight:700;">Section heading — 700</span>
+        </div>
+        <div style="margin-top:14px; font-size:13px; color:var(--steel);">Use for: Page H1, Section H2, Card H3, stat numbers, the logo wordmark, pull quotes</div>
+      </div>
+      <div class="card">
+        <div class="swatch-group-title" style="margin-bottom:6px;">Body / UI</div>
+        <div style="font-family:'Inter',sans-serif; font-size:42px; font-weight:700; color:var(--navy); line-height:1.1; margin:16px 0;">Inter</div>
+        <div style="font-size:13px; color:var(--slate-light); margin-bottom:12px;">Sans-serif · Weights: 400–800 · Google Fonts</div>
+        <div style="font-family:'Inter',sans-serif; color:var(--slate);">
+          <span style="display:block; font-size:16px; font-weight:400; margin-bottom:2px;">Body — 400 · 16px</span>
+          <span style="display:block; font-size:14px; font-weight:500; margin-bottom:2px;">UI Medium — 500 · 14px</span>
+          <span style="display:block; font-size:14px; font-weight:600; margin-bottom:2px;">UI Semibold — 600 · 14px</span>
+          <span style="display:block; font-size:13px; font-weight:700;">Label — 700 · 13px</span>
+        </div>
+        <div style="margin-top:14px; font-size:13px; color:var(--steel);">Use for: All body copy, nav, buttons, labels, inputs, metadata, captions</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="type-spec">
+        <div class="type-spec-meta">
+          <span>Style <strong>H1 · Page Title</strong></span>
+          <span>Font <strong>Playfair Display</strong></span>
+          <span>Weight <strong>700</strong></span>
+          <span>Size <strong>36–56px (clamp)</strong></span>
+          <span>Line-height <strong>1.15</strong></span>
+        </div>
+        <h1 style="font-size:clamp(32px,4vw,48px); color:var(--navy);">Learn the deal <em style="color:var(--accent); font-style:normal;">before</em> you make the deal.</h1>
+      </div>
+      <div class="type-spec">
+        <div class="type-spec-meta">
+          <span>Style <strong>H2 · Section Title</strong></span>
+          <span>Font <strong>Playfair Display</strong></span>
+          <span>Weight <strong>700</strong></span>
+          <span>Size <strong>26–38px (clamp)</strong></span>
+        </div>
+        <h2 style="font-size:clamp(24px,3vw,36px); color:var(--navy);">Know the market before you make a move</h2>
+      </div>
+      <div class="type-spec">
+        <div class="type-spec-meta">
+          <span>Style <strong>H3 · Card Title</strong></span>
+          <span>Font <strong>Playfair Display</strong></span>
+          <span>Weight <strong>700</strong></span>
+          <span>Size <strong>20–24px</strong></span>
+        </div>
+        <h3 style="font-size:22px; color:var(--navy);">Median Home Price · Last 12 Months</h3>
+      </div>
+      <div class="type-spec">
+        <div class="type-spec-meta">
+          <span>Style <strong>Eyebrow</strong></span>
+          <span>Font <strong>Inter</strong></span>
+          <span>Weight <strong>700</strong></span>
+          <span>Size <strong>11px</strong></span>
+          <span>Letter-spacing <strong>0.18em</strong></span>
+          <span>Color <strong>#d49a3a</strong></span>
+        </div>
+        <span class="eyebrow-demo">This Week's Picks</span>
+      </div>
+      <div class="type-spec">
+        <div class="type-spec-meta">
+          <span>Style <strong>Lead / Subtitle</strong></span>
+          <span>Font <strong>Inter</strong></span>
+          <span>Weight <strong>400</strong></span>
+          <span>Size <strong>17–18px</strong></span>
+          <span>Color <strong>Slate Light</strong></span>
+        </div>
+        <p style="font-size:17px; color:var(--slate-light); max-width:560px;">Real estate education for everyday buyers and sellers. Property breakdowns, mortgage math, and market data — explained so you actually understand what you're walking into.</p>
+      </div>
+      <div class="type-spec">
+        <div class="type-spec-meta">
+          <span>Style <strong>Body</strong></span>
+          <span>Font <strong>Inter</strong></span>
+          <span>Weight <strong>400</strong></span>
+          <span>Size <strong>15–16px</strong></span>
+          <span>Line-height <strong>1.6</strong></span>
+        </div>
+        <p style="font-size:15px; color:var(--slate); max-width:600px;">I'm not a realtor. I'm not a lender. I'm a YouTuber who got tired of watching everyday people get talked into bad deals because nobody ever explained the game to them.</p>
+      </div>
+      <div class="type-spec">
+        <div class="type-spec-meta">
+          <span>Style <strong>Data / Stat Number</strong></span>
+          <span>Font <strong>Playfair Display</strong></span>
+          <span>Weight <strong>700</strong></span>
+          <span>Size <strong>28–62px</strong></span>
+          <span>Color <strong>Gold or Cream</strong></span>
+        </div>
+        <div style="display:flex; gap:32px; align-items:baseline; flex-wrap:wrap;">
+          <span style="font-family:'Playfair Display',serif; font-size:48px; font-weight:700; color:var(--accent);">$487K</span>
+          <span style="font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:var(--navy);">120K+</span>
+          <span style="font-family:'Playfair Display',serif; font-size:26px; font-weight:700; color:var(--navy);">6.4%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       5. VOICE & TONE
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="voice">
+    <span class="section-label">05 — Voice &amp; Tone</span>
+    <h2 class="section-title">Voice &amp; Tone</h2>
+    <p class="section-sub">TTRE sounds like the smartest friend you have who happens to know real estate — direct, honest, and never condescending.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:36px;">
+      <div class="card" style="text-align:center; padding:28px 20px;">
+        <div style="font-size:28px; margin-bottom:12px;">🔍</div>
+        <div style="font-family:'Playfair Display',serif; font-size:17px; color:var(--navy); margin-bottom:8px;">Transparent</div>
+        <div style="font-size:13px; color:var(--slate-light); line-height:1.5;">Show the numbers, not just the conclusion. Say what's bad as clearly as what's good.</div>
+      </div>
+      <div class="card" style="text-align:center; padding:28px 20px;">
+        <div style="font-size:28px; margin-bottom:12px;">✂️</div>
+        <div style="font-family:'Playfair Display',serif; font-size:17px; color:var(--navy); margin-bottom:8px;">Plain-spoken</div>
+        <div style="font-size:13px; color:var(--slate-light); line-height:1.5;">No jargon, no fine print. If you wouldn't say it out loud, don't write it.</div>
+      </div>
+      <div class="card" style="text-align:center; padding:28px 20px;">
+        <div style="font-size:28px; margin-bottom:12px;">📐</div>
+        <div style="font-family:'Playfair Display',serif; font-size:17px; color:var(--navy); margin-bottom:8px;">Data-driven</div>
+        <div style="font-size:13px; color:var(--slate-light); line-height:1.5;">Opinions backed by comps, rates, and real math — not gut feelings.</div>
+      </div>
+      <div class="card" style="text-align:center; padding:28px 20px;">
+        <div style="font-size:28px; margin-bottom:12px;">🤝</div>
+        <div style="font-family:'Playfair Display',serif; font-size:17px; color:var(--navy); margin-bottom:8px;">Empowering</div>
+        <div style="font-size:13px; color:var(--slate-light); line-height:1.5;">The goal is always that the audience leaves smarter — never dependent.</div>
+      </div>
+    </div>
+
+    <div class="voice-grid" style="margin-bottom:28px;">
+      <div class="voice-card yes">
+        <div class="voice-card-head">
+          <div class="voice-badge yes">✓</div>
+          <span>We Do Say</span>
+        </div>
+        <div class="voice-item">"Here's what the numbers actually say."</div>
+        <div class="voice-item">"This one's overpriced — and here's why."</div>
+        <div class="voice-item">"Run this calculator before you make an offer."</div>
+        <div class="voice-item">"I'm not your agent. I'm not getting paid on this."</div>
+        <div class="voice-item">"Speak to a licensed lender before you sign anything."</div>
+        <div class="voice-item">"Plain English. No upsell. No pitch."</div>
+      </div>
+      <div class="voice-card no">
+        <div class="voice-card-head">
+          <div class="voice-badge no">✗</div>
+          <span>We Don't Say</span>
+        </div>
+        <div class="voice-item">"This is guaranteed to appreciate." (never make guarantees)</div>
+        <div class="voice-item">"Call my guy at [lender]." (no referral pitches)</div>
+        <div class="voice-item">"You should definitely buy right now." (prescriptive advice)</div>
+        <div class="voice-item">Industry jargon without definition (amortization, LTV, etc.)</div>
+        <div class="voice-item">"Everyone knows…" or "Obviously…" (condescending)</div>
+        <div class="voice-item">Clickbait that contradicts the video content</div>
+      </div>
+    </div>
+
+    <!-- Copy examples -->
+    <div class="card">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:20px;">Copy Examples</div>
+      <div style="display:grid; gap:14px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div style="padding:14px 16px; background:#fef0f0; border-radius:8px; border-left:3px solid var(--red);">
+            <div style="font-size:11px; font-weight:700; color:var(--red); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;">✗ Avoid</div>
+            <p style="font-size:14px; color:var(--slate);">"Incredible opportunity! This stunning property won't last — act fast before someone else snaps it up!"</p>
+          </div>
+          <div style="padding:14px 16px; background:var(--green-light); border-radius:8px; border-left:3px solid var(--green);">
+            <div style="font-size:11px; font-weight:700; color:var(--green); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;">✓ Use Instead</div>
+            <p style="font-size:14px; color:var(--slate);">"It's been on the market 38 days — here's what that tells us about negotiating leverage."</p>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div style="padding:14px 16px; background:#fef0f0; border-radius:8px; border-left:3px solid var(--red);">
+            <div style="font-size:11px; font-weight:700; color:var(--red); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;">✗ Avoid</div>
+            <p style="font-size:14px; color:var(--slate);">"Get your free guide — limited time only! Plus subscribe for exclusive tips you can't find anywhere else!"</p>
+          </div>
+          <div style="padding:14px 16px; background:var(--green-light); border-radius:8px; border-left:3px solid var(--green);">
+            <div style="font-size:11px; font-weight:700; color:var(--green); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;">✓ Use Instead</div>
+            <p style="font-size:14px; color:var(--slate);">"The 32-page PDF I wish I had before my first home purchase. Free. No pitch on the other end."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       6. CONTENT PILLARS
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="pillars">
+    <span class="section-label">06 — Content Pillars</span>
+    <h2 class="section-title">Content Pillars</h2>
+    <p class="section-sub">Every piece of content — video, post, newsletter, or breakdown — lives inside one of these four pillars.</p>
+
+    <div class="grid-4">
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:rgba(14,26,43,0.06);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2" stroke-linecap="round">
+            <path d="M3 12L12 4l9 8v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h4>Deal Breakdowns</h4>
+        <p>Actual listings from around the country — analyzed for price, value, and market position. Tim's take, backed by data.</p>
+        <div style="margin-top:14px; display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-mist">Hidden Gem</span>
+          <span class="badge badge-red">Overpriced</span>
+          <span class="badge badge-navy">Investor Play</span>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:rgba(212,154,58,0.12);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h4>Market Data</h4>
+        <p>Mortgage rates, inventory levels, median home prices — weekly data that tells you whether it's a buyer's or seller's market.</p>
+        <div style="margin-top:14px;">
+          <span class="badge badge-gold">Weekly Update</span>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:var(--green-light);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h4>Tools &amp; Calculators</h4>
+        <p>Mortgage calculator, affordability estimator, and rent-vs-buy analysis. Run the numbers before you walk into any deal.</p>
+        <div style="margin-top:14px;">
+          <span class="badge badge-green" style="font-size:10px;">Free Tools</span>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon" style="background:rgba(14,26,43,0.06);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--slate)" stroke-width="2" stroke-linecap="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </div>
+        <h4>Education &amp; Playbooks</h4>
+        <p>Buyer's guide, seller's playbook, glossary of terms, and the Sunday market memo — the curriculum for confident decision-making.</p>
+        <div style="margin-top:14px;">
+          <span class="badge badge-navy">Free PDF</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       7. UI COMPONENTS
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="components">
+    <span class="section-label">07 — Components</span>
+    <h2 class="section-title">UI Components</h2>
+    <p class="section-sub">Reusable building blocks used consistently across the site, thumbnails, and social assets.</p>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:4px;">Buttons</div>
+
+      <div class="component-row">
+        <span class="component-label">Primary CTA</span>
+        <button class="btn btn-primary">Get the Free Playbook →</button>
+        <span style="font-size:12px; color:var(--steel); margin-left:8px;">Background: Gold #d49a3a · Text: Navy</span>
+      </div>
+
+      <div class="component-row">
+        <span class="component-label">Dark CTA</span>
+        <button class="btn btn-dark">Watch on YouTube →</button>
+        <span style="font-size:12px; color:var(--steel); margin-left:8px;">Background: Navy · Text: Cream</span>
+      </div>
+
+      <div class="component-row">
+        <span class="component-label">Outline</span>
+        <button class="btn btn-outline">View All Breakdowns</button>
+        <span style="font-size:12px; color:var(--steel); margin-left:8px;">Background: Transparent · Border: Line color</span>
+      </div>
+
+      <div class="component-row">
+        <span class="component-label">Ghost / Accent</span>
+        <button class="btn btn-ghost">Learn More</button>
+        <span style="font-size:12px; color:var(--steel); margin-left:8px;">Border &amp; text: Gold accent</span>
+      </div>
+
+      <div style="margin-top:16px; padding:12px 14px; background:var(--mist); border-radius:8px; font-size:13px; color:var(--slate);">
+        <strong>Hover states:</strong> Primary → Gold Dark (#b27d23) · Dark → Slate (#2c3e54) · On dark background, Primary button becomes Gold → Navy on hover.
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:4px;">Badges &amp; Tags</div>
+      <div class="component-row">
+        <span class="component-label">Deal Tags</span>
+        <span class="badge badge-green">✓ Hidden Gem</span>
+        <span class="badge badge-red">✗ Overpriced</span>
+        <span class="badge badge-gold">⭐ Tim's Pick</span>
+        <span class="badge badge-navy">Investor Play</span>
+        <span class="badge badge-mist">First-Time Buyer</span>
+      </div>
+      <div class="component-row">
+        <span class="component-label">Filter Pills</span>
+        <span class="pill-demo pill-active">All</span>
+        <span class="pill-demo pill-default">Hidden Gems</span>
+        <span class="pill-demo pill-default">Overpriced</span>
+        <span class="pill-demo pill-default">Investor Plays</span>
+      </div>
+      <div class="component-row">
+        <span class="component-label">Eyebrow</span>
+        <span class="eyebrow-demo">This Week's Picks</span>
+        <span class="eyebrow-demo" style="margin-left:20px;">Market Insights</span>
+        <span class="eyebrow-demo" style="margin-left:20px;">Meet Tim</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:4px;">Inputs &amp; Forms</div>
+      <div class="component-row">
+        <span class="component-label">Text Input</span>
+        <input class="input-demo" type="text" placeholder="Paste a Zillow or Redfin URL" />
+      </div>
+      <div class="component-row">
+        <span class="component-label">Email Input</span>
+        <input class="input-demo" type="email" placeholder="your@email.com" />
+      </div>
+      <div style="margin-top:12px; font-size:13px; color:var(--slate);">Focus ring color: Gold <strong>#d49a3a</strong> · Border radius: 8px · Font: Inter 15px</div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <!-- Stat tile -->
+      <div>
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:12px;">Stat Tiles</div>
+        <div class="grid-2">
+          <div class="stat-tile-demo">
+            <div>
+              <div class="stat-label">30-Yr Fixed Rate</div>
+              <div class="stat-value" style="color:var(--cream);">6.42%</div>
+            </div>
+            <div class="stat-change down">▼ Down 0.18% this month</div>
+          </div>
+          <div class="stat-tile-demo">
+            <div>
+              <div class="stat-label">Active Inventory</div>
+              <div class="stat-value" style="color:var(--cream);">+14.2%</div>
+            </div>
+            <div class="stat-change up">▲ More homes on market</div>
+          </div>
+        </div>
+      </div>
+      <!-- Chart card -->
+      <div>
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:12px;">Chart Card</div>
+        <div class="chart-card-demo">
+          <div style="display:flex; justify-content:space-between; align-items:start;">
+            <div>
+              <div style="font-family:'Playfair Display',serif; font-size:17px; color:var(--navy);">Median Home Price</div>
+              <div style="font-size:12px; color:var(--slate-light); margin-top:2px;">Greater Seattle · 12 months</div>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button class="btn btn-sm" style="background:var(--navy); color:var(--cream); font-size:11px; padding:5px 10px; border-radius:5px;">1Y</button>
+              <button class="btn btn-sm" style="background:var(--mist); color:var(--slate); font-size:11px; padding:5px 10px; border-radius:5px;">3Y</button>
+              <button class="btn btn-sm" style="background:var(--mist); color:var(--slate); font-size:11px; padding:5px 10px; border-radius:5px;">5Y</button>
+            </div>
+          </div>
+          <div class="chart-bar-row">
+            <div class="chart-bar" style="height:55%;"></div>
+            <div class="chart-bar" style="height:60%;"></div>
+            <div class="chart-bar" style="height:65%;"></div>
+            <div class="chart-bar" style="height:67%;"></div>
+            <div class="chart-bar" style="height:64%;"></div>
+            <div class="chart-bar" style="height:60%;"></div>
+            <div class="chart-bar" style="height:59%;"></div>
+            <div class="chart-bar" style="height:63%;"></div>
+            <div class="chart-bar" style="height:68%;"></div>
+            <div class="chart-bar" style="height:73%;"></div>
+            <div class="chart-bar" style="height:77%;"></div>
+            <div class="chart-bar" style="height:80%; background:var(--accent);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Border radius & shadow -->
+    <div class="card">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:16px;">Radius &amp; Shadow Reference</div>
+      <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-end;">
+        <div style="text-align:center;">
+          <div style="width:60px; height:60px; background:var(--navy); border-radius:8px; margin:0 auto;"></div>
+          <div class="spacing-info" style="margin-top:8px;">8px<br>Inputs</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:60px; height:60px; background:var(--navy); border-radius:10px; margin:0 auto;"></div>
+          <div class="spacing-info" style="margin-top:8px;">10px<br>Buttons</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:60px; height:60px; background:var(--navy); border-radius:12px; margin:0 auto;"></div>
+          <div class="spacing-info" style="margin-top:8px;">12px<br>Cards</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:60px; height:60px; background:var(--navy); border-radius:14px; margin:0 auto;"></div>
+          <div class="spacing-info" style="margin-top:8px;">14px<br>Tiles</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:60px; height:60px; background:var(--navy); border-radius:16px; margin:0 auto;"></div>
+          <div class="spacing-info" style="margin-top:8px;">16px<br>Chart cards</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:60px; height:60px; background:var(--navy); border-radius:20px; margin:0 auto;"></div>
+          <div class="spacing-info" style="margin-top:8px;">20px<br>Hero cards</div>
+        </div>
+        <div style="flex:1; min-width:200px; padding:16px 20px; background:var(--mist); border-radius:10px; font-size:13px; color:var(--slate); line-height:1.6;">
+          <strong style="color:var(--navy);">Shadows</strong><br>
+          Card: <code style="background:rgba(0,0,0,0.06); padding:2px 5px; border-radius:3px;">0 2px 12px rgba(14,26,43,0.06)</code><br>
+          Hover lift: <code style="background:rgba(0,0,0,0.06); padding:2px 5px; border-radius:3px;">0 14px 40px -12px rgba(14,26,43,0.2)</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       8. SOCIAL PROOF
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="proof">
+    <span class="section-label">08 — Social Proof</span>
+    <h2 class="section-title">Proof Points &amp; Stats</h2>
+    <p class="section-sub">Use these figures in headers, thumbnails, and social copy. Always keep them current.</p>
+
+    <div class="grid-3">
+      <div class="card-dark" style="text-align:center; padding:36px 24px;">
+        <div style="font-family:'Playfair Display',serif; font-size:52px; font-weight:700; color:var(--accent);">120K+</div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.1em; color:rgba(245,243,239,0.6); margin-top:6px;">YouTube Subscribers</div>
+      </div>
+      <div class="card-dark" style="text-align:center; padding:36px 24px;">
+        <div style="font-family:'Playfair Display',serif; font-size:52px; font-weight:700; color:var(--accent);">200+</div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.1em; color:rgba(245,243,239,0.6); margin-top:6px;">Deals Broken Down</div>
+      </div>
+      <div class="card-dark" style="text-align:center; padding:36px 24px;">
+        <div style="font-family:'Playfair Display',serif; font-size:52px; font-weight:700; color:var(--accent);">$0</div>
+        <div style="font-size:13px; text-transform:uppercase; letter-spacing:0.1em; color:rgba(245,243,239,0.6); margin-top:6px;">Commissions Earned</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px; padding:24px 28px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); margin-bottom:12px;">Using Proof Points</div>
+      <div style="font-size:14px; color:var(--slate); line-height:1.7;">
+        Lead with the stat, follow with what it means. Example: <em style="color:var(--navy); font-style:normal;">"200+ deals broken down — so you know what to look for before you make an offer."</em> The <strong>$0 commissions</strong> stat is the most trust-building — use it prominently whenever establishing credibility with a new audience.
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       9. LEGAL / DISCLAIMER
+  ═══════════════════════════════════════════════ -->
+  <section class="section" id="legal">
+    <span class="section-label">09 — Legal</span>
+    <h2 class="section-title">Disclaimers &amp; Legal Copy</h2>
+    <p class="section-sub">Required on all content, tools, and deal breakdowns. Never publish educational content without the appropriate disclaimer.</p>
+
+    <div style="display:grid; gap:14px;">
+      <div class="message-box" style="border-left:3px solid var(--accent); padding-left:20px;">
+        <div class="label">Standard Footer Disclaimer (Full)</div>
+        <div class="text" style="font-size:13px; color:var(--slate); line-height:1.7;">All content on this site is provided for educational and informational purposes only. Tim Talks Real Estate is a content channel and does not provide real estate brokerage services, mortgage origination, legal advice, financial advice, or investment advice. Tim is not a licensed real estate agent, broker, mortgage loan originator, attorney, financial advisor, or CPA. Property breakdowns are editorial commentary on publicly available listings; Tim does not represent the buyers or sellers of any property featured. Mortgage and affordability tools are estimates and do not constitute a lending offer. Consult a licensed real estate professional, attorney, lender, and/or financial advisor before making any real estate or financial decisions.</div>
+      </div>
+      <div class="grid-2">
+        <div class="message-box" style="border-left:3px solid var(--accent); padding-left:20px;">
+          <div class="label">Short Disclaimer (Video descriptions, social)</div>
+          <div class="text" style="font-size:13px; color:var(--slate);">Real estate educator · Not a licensed agent, broker, or lender · Educational commentary only · Not a recommendation to buy, sell, or finance any property.</div>
+        </div>
+        <div class="message-box" style="border-left:3px solid var(--accent); padding-left:20px;">
+          <div class="label">Listing Card Disclaimer</div>
+          <div class="text" style="font-size:13px; color:var(--slate);">Properties shown are pulled from public sources for educational commentary. Tim is not the listing agent and does not represent buyers or sellers. Not a recommendation to buy, sell, or finance any property.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /guide-wrap -->
+
+<footer class="guide-footer">
+  <strong>Tim Talks Real Estate</strong> — Brand Guide v1.0 · 2026<br>
+  <span style="margin-top:6px; display:block;">For questions: <a href="mailto:hello@timtalksrealestate.com" style="color:var(--accent); text-decoration:none;">hello@timtalksrealestate.com</a></span>
+</footer>
+
+</body>
+</html>
